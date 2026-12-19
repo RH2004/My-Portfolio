@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap');
 
 :root{font-family:'Manrope',sans-serif;color:#242820;background:#f2eee4;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;--paper:#f2eee4;--paper-deep:#e9e3d6;--ink:#242820;--muted:#77776d;--line:#d3ccbd;--green:#506b59;--green-dark:#263d32;--rust:#9a5d43;--serif:'Newsreader',Georgia,serif;--mono:'IBM Plex Mono',monospace}
 *{box-sizing:border-box}
@@ -111,3 +111,4 @@ h1 em,h2 em,.footer-main h2 em{font-weight:400;color:var(--green);font-style:ita
  .about-opening,.experience-row,.education-line{grid-template-columns:1fr;gap:16px}.about-opening{padding:25px 0 50px}.about-aside{gap:8px}.about-note{font-size:21px}.about-opening .about-lede{font-size:29px}.experience-row{gap:8px;padding:18px 0}.education-line{margin-top:45px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+\n.project-visual-link{display:block;min-width:0}\n
