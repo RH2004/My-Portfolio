@@ -120,10 +120,10 @@ export const experience = [
     description: 'Designed and deployed full-stack applications, contributing to API integration, database optimisation, and the DevConnect platform.'
   },
   {
-    date: 'Fall 2023',
-    role: 'Peer Mentor',
+    date: 'Jun 2024 — Jan 2026',
+    role: 'Peer Tutor (Part-Time)',
     company: 'Center for Learning Excellence',
-    description: 'Provided peer mentoring and academic support, helping students work through course material and strengthen their understanding.'
+    description: 'Supported students in programming and computer science through individual and group tutoring.'
   },
   {
     date: 'Jan 2024 — Jun 2024',
@@ -132,10 +132,10 @@ export const experience = [
     description: 'Supported students in challenging coursework and worked with faculty to facilitate in-class learning.'
   },
   {
-    date: 'Jun 2024 — Jan 2026',
-    role: 'Peer Tutor (Part-Time)',
+    date: 'Fall 2023',
+    role: 'Peer Mentor',
     company: 'Center for Learning Excellence',
-    description: 'Supported students in programming and computer science through individual and group tutoring.'
+    description: 'Provided peer mentoring and academic support, helping students work through course material and strengthen their understanding.'
   }
 ]
 
