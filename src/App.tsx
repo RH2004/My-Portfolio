@@ -137,12 +137,10 @@ function ProjectRow({ project, index }: { project: typeof projects[number], inde
 function Home() {
   return <main>
     <section className="hero page-wrap">
-      <div className="hero-kicker"><span className="eyebrow">SOFTWARE ENGINEER · EMPIRICAL RESEARCHER</span><span className="location-note">CASABLANCA, MOROCCO <i/> OPEN TO THE WORLD</span></div>
-      <div className="hero-grid">
-        <div className="hero-copy"><p className="hero-index">A PRACTICE OF BUILDING & QUESTIONING <span>— 2026</span></p><h1>Curious about<br/>what makes<br/><em>systems hold.</em></h1><p className="hero-intro">I’m Reda. I build dependable software and study the behaviour of intelligent systems, moving between engineering practice, applied AI, and empirical research.</p><div className="hero-actions"><Link to="/work" className="button-link">Explore selected work <ArrowUpRight size={16}/></Link><a href={`mailto:${email}`} className="quiet-link">Start a conversation</a></div></div>
-        <div className="hero-figure"><div className="figure-top"><span>FIELD DRAWING / 01</span><span>TRACE → TEST → REFINE</span></div><FolioMark className="hero-drawing"/><div className="figure-bottom"><span>AN OPEN SYSTEM OF QUESTIONS</span><span>31° 37′ N / 08° 00′ W</span></div></div>
+      <div className="hero-grid hero-grid-human">
+        <div className="hero-copy"><h1>Curious about<br/>what makes<br/><em>systems hold.</em></h1><p className="hero-intro">I’m Reda. I build dependable software and study the behaviour of intelligent systems, moving between engineering practice, applied AI, and empirical research.</p><div className="hero-actions"><Link to="/work" className="button-link">Explore selected work <ArrowUpRight size={16}/></Link><a href={`mailto:${email}`} className="quiet-link">Start a conversation</a></div></div>
+        <figure className="hero-portrait"><img src={`${import.meta.env.BASE_URL}images/reda-heddad.webp`} alt="Reda Heddad" fetchPriority="high"/><figcaption> </figcaption></figure>
       </div>
-      <div className="hero-foot"><span>ENGINEERING / RESEARCH / WRITING</span><a href="#selected-work">SCROLL TO EXPLORE <ArrowDown size={14}/></a></div>
     </section>
 
     <section className="thesis-strip"><div className="page-wrap thesis-inner"><span className="eyebrow">THE THROUGH-LINE</span><p>Understand the system.<br/><em>Then make it better.</em></p><span className="thesis-note">From dependable infrastructure to agent behaviour, I’m interested in what happens when ideas meet real constraints.</span></div></section>
