@@ -18,16 +18,16 @@ function Header() {
   const [open, setOpen] = useState(false)
   const location = useLocation()
   useEffect(() => setOpen(false), [location.pathname])
-  const links = [['Work', '/work'], ['Research', '/research'], ['Writing', '/writing'], ['About', '/about']]
+  const links = [['Home', '/'], ['Work', '/work'], ['Research', '/research'], ['Writing', '/writing'], ['About', '/about']]
   return <header className="site-header">
     <Link className="wordmark" to="/" aria-label="Reda Heddad, home">reda<span>.</span></Link>
     <nav className="desktop-nav" aria-label="Main navigation">
-      {links.map(([label, href]) => <NavLink key={href} to={href} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>{label}</NavLink>)}
+      {links.map(([label, href]) => <NavLink key={href} to={href} end={href === '/'} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>{label}</NavLink>)}
     </nav>
     <a className="header-contact" href={`mailto:${email}`}>Get in touch <ArrowUpRight size={14}/></a>
     <button className="mobile-toggle" onClick={() => setOpen(v => !v)} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X/> : <Menu/>}</button>
     <AnimatePresence>{open && <motion.nav className="mobile-nav" initial={{opacity:0,y:-8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} aria-label="Mobile navigation">
-      {links.map(([label,href]) => <NavLink key={href} to={href}>{label}<ArrowUpRight size={16}/></NavLink>)}
+      {links.map(([label,href]) => <NavLink key={href} to={href} end={href === '/'}>{label}<ArrowUpRight size={16}/></NavLink>)}
       <a href={`mailto:${email}`}>Contact <ArrowUpRight size={16}/></a>
     </motion.nav>}</AnimatePresence>
   </header>
