@@ -42,7 +42,7 @@ function Footer() {
 
 function FlowNode({ x, y, w, h, title, detail, active = false }: { x: number; y: number; w: number; h: number; title: string; detail?: string; active?: boolean }) {
   return <g>
-    <motion.rect x={x} y={y} width={w} height={h} rx="7" fill="var(--diagram-node)" stroke={active ? "var(--rust)" : "var(--green)"} strokeWidth={active ? 2 : 1.35} initial={{opacity:0,scale:.94}} whileInView={{opacity:1,scale:1}} viewport={{once:true}} transition={{duration:.45}} />
+    <motion.rect className="diagram-node-box" x={x} y={y} width={w} height={h} rx="7" fill="var(--diagram-node)" stroke={active ? "var(--rust)" : "var(--green)"} strokeWidth={active ? 2 : 1.35} initial={{opacity:0,scale:.94}} whileInView={{opacity:1,scale:1}} viewport={{once:true}} transition={{duration:.45}} />
     <text x={x+w/2} y={y+h/2-(detail?3:0)} textAnchor="middle" className="diagram-title">{title}</text>
     {detail && <text x={x+w/2} y={y+h/2+13} textAnchor="middle" className="diagram-detail">{detail}</text>}
   </g>
