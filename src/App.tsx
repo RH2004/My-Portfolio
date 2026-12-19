@@ -67,8 +67,8 @@ function ProjectArtwork({ id }: { id: string }) {
 function ProjectRow({ project, index }: { project: typeof projects[number], index: number }) {
   return <motion.article className={`project-row project-${project.id}`} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.16}} transition={{duration:.55,delay:index*.04}}>
     <span className="project-index">{project.number}<span> / {project.year}</span></span>
-    <Link to={project.href} className="project-visual" aria-label={`Explore ${project.title}`}><ProjectArtwork id={project.id}/><span className="visual-open"><ArrowUpRight size={17}/></span></Link>
-    <div className="project-copy"><span className="eyebrow">{project.category}</span><Link to={project.href} className="project-title" aria-label={`Read ${project.title}`}><span>{project.title}</span><ArrowUpRight size={18}/></Link><p>{project.summary}</p><div className="project-tags">{project.stack.map(tag=><span key={tag}>{tag}</span>)}</div></div>
+    <Link to={project.href} className="project-visual-link" aria-label={`Explore ${project.title}`}><motion.div layoutId={`project-art-${project.id}`} className="project-visual"><ProjectArtwork id={project.id}/><span className="visual-open"><ArrowUpRight size={17}/></span></motion.div></Link>
+    <div className="project-copy"><span className="eyebrow">{project.category}</span><Link to={project.href} className="project-title" aria-label={`Read ${project.title}`}><motion.span layoutId={`project-title-${project.id}`}>{project.title}</motion.span><ArrowUpRight size={18}/></Link><p>{project.summary}</p><div className="project-tags">{project.stack.map(tag=><span key={tag}>{tag}</span>)}</div></div>
   </motion.article>
 }
 
@@ -101,7 +101,7 @@ function WorkIndex() {
 }
 
 function SystemDiagram({ id }: { id: string }) {
-  return <div className={`system-diagram diagram-${id}`}><div className="diagram-heading"><span className="eyebrow">SYSTEM STUDY</span><span className="eyebrow">FIG. {projects.find(p=>p.id===id)?.number}</span></div><ProjectArtwork id={id}/><p>{id==='runtime-contracts'?'Agent action → runtime monitor → explicit enforcement.':id==='compas'?'Documents become structured relationships, then navigable academic guidance.':id==='qmoe'?'A research hypothesis about routing across hybrid expert pathways.':'Publish, consume, retry, acknowledge, and route failures deliberately.'}</p></div>
+  return <motion.div layoutId={`project-art-${id}`} className={`system-diagram diagram-${id}`}><div className="diagram-heading"><span className="eyebrow">SYSTEM STUDY</span><span className="eyebrow">FIG. {projects.find(p=>p.id===id)?.number}</span></div><ProjectArtwork id={id}/><p>{id==='runtime-contracts'?'Agent action → runtime monitor → explicit enforcement.':id==='compas'?'Documents become structured relationships, then navigable academic guidance.':id==='qmoe'?'A research hypothesis about routing across hybrid expert pathways.':'Publish, consume, retry, acknowledge, and route failures deliberately.'}</p></div>
 }
 
 function ProjectDetail() {
@@ -111,7 +111,7 @@ function ProjectDetail() {
   const index=projects.findIndex(p=>p.id===id)
   const next=projects[(index+1)%projects.length]
   return <main className="page-wrap detail-page"><Link to="/work" className="back-link"><ArrowLeft size={15}/> All work</Link>
-    <motion.div layoutId={`project-title-${project.id}`} className="detail-head"><span className="eyebrow">{project.category} / {project.year}</span><h1>{project.title}</h1><p>{project.summary}</p></motion.div>
+    <div className="detail-head"><span className="eyebrow">{project.category} / {project.year}</span><motion.h1 layoutId={`project-title-${project.id}`}>{project.title}</motion.h1><p>{project.summary}</p></div>
     <div className="detail-meta"><span>PROJECT {project.number}</span><span>{project.stack.join(' · ')}</span></div>
     <SystemDiagram id={project.id}/>
     <section className="detail-body"><div className="detail-label"><span className="eyebrow">OVERVIEW</span><span>01 — 03</span></div><div><p className="detail-lede">{project.detail}</p><h2>What the work involved</h2><ul>{project.points.map(point=><li key={point}>{point}</li>)}</ul>{project.note&&<p className="detail-note">{project.note}</p>}{project.external&&<a className="text-link" href={project.external} target="_blank" rel="noreferrer">Explore the public repository <ArrowUpRight size={15}/></a>}</div></section>
