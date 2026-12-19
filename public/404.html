@@ -3,18 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
     <title>Redirecting · Reda Heddad</title>
     <script>
-      try {
-        sessionStorage.setItem(
-          'gh-pages-redirect',
-          window.location.pathname + window.location.search + window.location.hash
-        )
-      } catch {}
-      window.location.replace('/My-Portfolio/')
+      // GitHub Pages serves this file for unknown paths. Preserve the route,
+      // query string, and hash while returning to the app entry point.
+      const base = '/My-Portfolio'
+      const path = window.location.pathname.startsWith(base)
+        ? window.location.pathname.slice(base.length) || '/'
+        : window.location.pathname
+      const requestedPath = path + window.location.search + window.location.hash
+      window.location.replace(base + '/?p=' + encodeURIComponent(requestedPath))
     </script>
   </head>
   <body>
-    <p>Redirecting…</p>
+    <p>Returning to the requested page…</p>
   </body>
 </html>
