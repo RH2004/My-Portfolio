@@ -72,7 +72,6 @@ function FlowNode({ x, y, w, h, title, detail, active = false }: { x: number; y:
 function FlowLine({ d, delay = 0, color = "var(--green)" }: { d: string; delay?: number; color?: string }) {
   return <g>
     <motion.path d={d} fill="none" stroke={color} strokeWidth="1.7" strokeLinecap="round" initial={{pathLength:0,opacity:.35}} whileInView={{pathLength:1,opacity:1}} viewport={{once:true}} transition={{duration:.9,delay,ease:"easeInOut"}} />
-    <motion.circle r="3.6" fill="var(--rust)" initial={{opacity:0}} whileInView={{opacity:[0,1,1,0],cx:[0,0,0,0]}} viewport={{once:true}} transition={{duration:1.6,delay:delay+.6}} style={{offsetPath:`path('${d}')`,offsetDistance:"0%"}} animate={{offsetDistance:["0%","100%"]}} />
   </g>
 }
 
