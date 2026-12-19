@@ -376,8 +376,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 }
 
 
-/* On phones, let the animated system diagrams breathe: keep the flow,
-   labels and motion, but remove the enclosing node boxes and panel edges. */
+/* Mobile diagrams retain the same softly rounded node cards as desktop.
+   Only the outer panel framing is removed; the system nodes stay legible. */
 @media(max-width:680px){
   .project-visual{
     background:transparent!important;
@@ -388,23 +388,30 @@ button,a{-webkit-tap-highlight-color:transparent}
     overflow:visible;
   }
   .project-system-svg .diagram-node-box{
-    opacity:0!important;
-    stroke-opacity:0!important;
-    fill:transparent!important;
+    opacity:1!important;
+    stroke-opacity:1!important;
+    fill:var(--diagram-node)!important;
+    rx:10px;
   }
-  .project-system-svg .diagram-overline{
-    display:none;
+  .project-system-svg .diagram-title{
+    fill:var(--ink);
+  }
+  .project-system-svg .diagram-detail{
+    fill:var(--muted);
   }
   .system-diagram{
     border-bottom:0;
   }
   .system-diagram .project-system-svg{
+    width:100%;
+    max-width:100%;
+    max-height:none;
     padding:4px 0!important;
   }
 }
 @media(max-width:380px){
   .project-visual .project-system-svg{
-    max-height:160px;
+    max-height:175px;
   }
   .system-diagram .project-system-svg{
     max-height:none;
