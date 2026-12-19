@@ -61,13 +61,72 @@ function Footer() {
   </footer>
 }
 
-function ProjectArtwork({ id }: { id: string }) {
-  if (id === 'runtime-contracts') return <svg viewBox="0 0 520 210" role="img" aria-label="Runtime contract system: agent actions pass through a monitor and executable rules"><g fill="none" stroke="currentColor" strokeWidth="1.3"><path d="M54 105H466M160 43V167M354 43V167" strokeDasharray="3 6" opacity=".4"/><rect x="24" y="72" width="112" height="66"/><rect x="204" y="54" width="112" height="102"/><rect x="384" y="72" width="112" height="66"/><path d="M136 105h68m112 0h68"/></g><g fill="currentColor" fontSize="10" fontFamily="monospace" textAnchor="middle"><text x="80" y="100">AGENT</text><text x="80" y="116">ACTION</text><text x="260" y="96">RUNTIME</text><text x="260" y="112">MONITOR</text><text x="260" y="128">+ CONTRACTS</text><text x="440" y="100">ALLOW /</text><text x="440" y="116">BLOCK</text></g><circle cx="170" cy="105" r="3" fill="#a65f45"/><circle cx="350" cy="105" r="3" fill="#a65f45"/></svg>
-  if (id === 'compas') return <svg viewBox="0 0 520 210" role="img" aria-label="Curriculum data flows through extraction, a knowledge graph, and an advisory interface"><g fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M80 105H440M160 105L260 50L360 105L260 160Z"/><path d="M160 105L260 160M260 50V160M360 105L260 50"/></g><g fill="#f2eee4" stroke="#506b59" strokeWidth="1.3"><circle cx="80" cy="105" r="26"/><circle cx="160" cy="105" r="8"/><circle cx="260" cy="50" r="18"/><circle cx="360" cy="105" r="8"/><circle cx="440" cy="105" r="26"/><circle cx="260" cy="160" r="12"/></g><g fill="currentColor" fontSize="9" fontFamily="monospace" textAnchor="middle"><text x="80" y="142">PDFs</text><text x="260" y="24">COURSES</text><text x="440" y="142">ADVICE</text><text x="260" y="193">SKILLS</text></g></svg>
-  if (id === 'qmoe') return <svg viewBox="0 0 520 210" role="img" aria-label="Hybrid quantum-classical routing across multiple expert pathways"><g fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M48 105C130 105 110 38 205 38S310 105 390 105M48 105C130 105 110 172 205 172S310 105 390 105M205 38C285 38 285 172 390 172M205 172C285 172 285 38 390 38"/></g><g fill="#f2eee4" stroke="#9a5d43" strokeWidth="1.3"><circle cx="48" cy="105" r="20"/><circle cx="205" cy="38" r="13"/><circle cx="205" cy="172" r="13"/><circle cx="390" cy="38" r="13"/><circle cx="390" cy="172" r="13"/><circle cx="472" cy="105" r="20"/></g><g fill="currentColor" fontSize="9" fontFamily="monospace" textAnchor="middle"><text x="48" y="140">INPUT</text><text x="205" y="15">EXPERT A</text><text x="205" y="201">EXPERT B</text><text x="390" y="15">EXPERT C</text><text x="390" y="201">EXPERT D</text><text x="472" y="140">MIX</text></g></svg>
-  return <svg viewBox="0 0 520 210" role="img" aria-label="Message lifecycle from publish through retry and dead-letter handling"><g fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M64 105H456M145 105V54H375V105M375 105V156H145V105" strokeDasharray="4 5"/><rect x="24" y="79" width="80" height="52"/><rect x="170" y="79" width="90" height="52"/><rect x="316" y="79" width="90" height="52"/><rect x="416" y="79" width="80" height="52"/></g><g fill="currentColor" fontSize="9" fontFamily="monospace" textAnchor="middle"><text x="64" y="109">PUBLISH</text><text x="215" y="109">CONSUME</text><text x="361" y="109">RETRY</text><text x="456" y="109">DLQ</text><text x="260" y="44">ACKNOWLEDGE</text><text x="260" y="180">REDELIVER</text></g></svg>
+function FlowNode({ x, y, w, h, title, detail, active = false }: { x: number; y: number; w: number; h: number; title: string; detail?: string; active?: boolean }) {
+  return <g>
+    <motion.rect x={x} y={y} width={w} height={h} rx="7" fill="var(--diagram-node)" stroke={active ? "var(--rust)" : "var(--green)"} strokeWidth={active ? 2 : 1.35} initial={{opacity:0,scale:.94}} whileInView={{opacity:1,scale:1}} viewport={{once:true}} transition={{duration:.45}} />
+    <text x={x+w/2} y={y+h/2-(detail?3:0)} textAnchor="middle" className="diagram-title">{title}</text>
+    {detail && <text x={x+w/2} y={y+h/2+13} textAnchor="middle" className="diagram-detail">{detail}</text>}
+  </g>
 }
 
+function FlowLine({ d, delay = 0, color = "var(--green)" }: { d: string; delay?: number; color?: string }) {
+  return <g>
+    <motion.path d={d} fill="none" stroke={color} strokeWidth="1.7" strokeLinecap="round" initial={{pathLength:0,opacity:.35}} whileInView={{pathLength:1,opacity:1}} viewport={{once:true}} transition={{duration:.9,delay,ease:"easeInOut"}} />
+    <motion.circle r="3.6" fill="var(--rust)" initial={{opacity:0}} whileInView={{opacity:[0,1,1,0],cx:[0,0,0,0]}} viewport={{once:true}} transition={{duration:1.6,delay:delay+.6}} style={{offsetPath:`path('${d}')`,offsetDistance:"0%"}} animate={{offsetDistance:["0%","100%"]}} />
+  </g>
+}
+
+function ProjectArtwork({ id }: { id: string }) {
+  const label = id === "runtime-contracts" ? "Agent execution is checked by runtime contracts before an action is allowed or blocked." : id === "compas" ? "Curriculum documents are extracted into structured course and skill relationships, then used by an advisory interface." : id === "qmoe" ? "A hybrid mixture of experts routes an input through candidate expert pathways and combines their outputs." : "A message moves through publish, consume, acknowledgement, retry, and dead-letter handling.";
+  return <svg className={`project-system-svg artwork-${id}`} viewBox="0 0 720 300" role="img" aria-label={label}>
+    <defs><marker id={`arrow-${id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--green)"/></marker></defs>
+    {id === "runtime-contracts" && <>
+      <text x="42" y="45" className="diagram-overline">EXECUTION PIPELINE</text>
+      <FlowLine d="M178 150H270" delay={.1}/><FlowLine d="M450 150H542" delay={.45}/>
+      <FlowNode x={38} y={105} w={140} h={90} title="Agent" detail="tool / code action"/>
+      <FlowNode x={270} y={83} w={180} h={134} title="Runtime monitor" detail="contracts · invariants" active/>
+      <FlowNode x={542} y={105} w={140} h={90} title="Decision" detail="allow / block"/>
+      <motion.path d="M360 218V250H112V198" fill="none" stroke="var(--rust)" strokeDasharray="5 5" strokeWidth="1.5" initial={{pathLength:0}} whileInView={{pathLength:1}} viewport={{once:true}} transition={{duration:1,delay:.8}}/>
+      <text x="235" y="270" className="diagram-detail">VIOLATION → ENFORCEMENT / RECOVERY</text>
+      <motion.circle r="4" fill="var(--rust)" animate={{cx:[178,270,450,542],cy:[150,150,150,150]}} transition={{duration:3.8,repeat:Infinity,ease:"linear"}}/>
+    </>}
+    {id === "compas" && <>
+      <text x="40" y="45" className="diagram-overline">DOCUMENT-TO-ADVISORY PIPELINE</text>
+      <FlowLine d="M170 150H220" delay={.1}/><FlowLine d="M365 150H415" delay={.35}/><FlowLine d="M560 150H610" delay={.6}/>
+      <FlowNode x={28} y={108} w={142} h={84} title="Documents" detail="PDF · curriculum"/>
+      <FlowNode x={220} y={108} w={145} h={84} title="Extraction" detail="text · entities"/>
+      <FlowNode x={415} y={108} w={145} h={84} title="Knowledge graph" detail="courses · skills" active/>
+      <FlowNode x={610} y={108} w={82} h={84} title="Advice" detail="pathways"/>
+      <g fill="none" stroke="var(--rust)" strokeWidth="1.4"><path d="M480 192V230H290V192" strokeDasharray="4 5"/></g>
+      <text x="385" y="251" textAnchor="middle" className="diagram-detail">PREREQUISITES · SKILL RELATIONSHIPS · VALIDATION</text>
+      <motion.circle r="4" fill="var(--rust)" animate={{cx:[170,220,365,415,560,610],cy:[150,150,150,150,150,150]}} transition={{duration:5,repeat:Infinity,ease:"linear"}}/>
+    </>}
+    {id === "qmoe" && <>
+      <text x="40" y="45" className="diagram-overline">HYBRID EXPERT ROUTING · RESEARCH CONCEPT</text>
+      <FlowNode x={34} y={116} w={116} h={70} title="Input" detail="representation"/>
+      <FlowNode x={250} y={65} w={138} h={70} title="Expert A" detail="classical path"/>
+      <FlowNode x={250} y={174} w={138} h={70} title="Expert B" detail="quantum path" active/>
+      <FlowNode x={500} y={65} w={138} h={70} title="Expert C" detail="specialist path"/>
+      <FlowNode x={500} y={174} w={138} h={70} title="Expert D" detail="specialist path"/>
+      <FlowLine d="M150 151C190 151 205 100 250 100" delay={.1}/><FlowLine d="M150 151C190 151 205 209 250 209" delay={.25}/>
+      <FlowLine d="M388 100H500" delay={.4}/><FlowLine d="M388 209H500" delay={.55}/>
+      <FlowLine d="M638 100C675 100 675 151 686 151" delay={.7}/><FlowLine d="M638 209C675 209 675 151 686 151" delay={.85}/>
+      <motion.circle r="4" fill="var(--rust)" animate={{cx:[150,250,388,500,638,686],cy:[151,100,100,100,100,151]}} transition={{duration:4.8,repeat:Infinity,ease:"linear"}}/>
+      <text x="360" y="282" textAnchor="middle" className="diagram-detail">ROUTING / EXPERT OUTPUTS / MIXTURE</text>
+    </>}
+    {id === "reliable-processing" && <>
+      <text x="40" y="45" className="diagram-overline">MESSAGE LIFECYCLE</text>
+      <FlowLine d="M158 145H214" delay={.1}/><FlowLine d="M354 145H410" delay={.3}/><FlowLine d="M550 145H606" delay={.5}/>
+      <FlowNode x={22} y={103} w={136} h={84} title="Publish" detail="persistent message"/>
+      <FlowNode x={214} y={103} w={140} h={84} title="Consume" detail="idempotent handler"/>
+      <FlowNode x={410} y={103} w={140} h={84} title="Retry" detail="backoff policy" active/>
+      <FlowNode x={606} y={103} w={92} h={84} title="DLQ" detail="inspect"/>
+      <motion.path d="M480 187V238H284V187" fill="none" stroke="var(--rust)" strokeWidth="1.5" strokeDasharray="5 5" initial={{pathLength:0}} whileInView={{pathLength:1}} viewport={{once:true}} transition={{duration:1,delay:.7}}/>
+      <text x="380" y="262" textAnchor="middle" className="diagram-detail">FAILURE → RETRY → EXHAUSTED → DEAD LETTER</text>
+      <motion.circle r="4" fill="var(--rust)" animate={{cx:[158,214,354,410,550,606],cy:[145,145,145,145,145,145]}} transition={{duration:5,repeat:Infinity,ease:"linear"}}/>
+    </>}
+  </svg>
+}
 function ProjectRow({ project, index }: { project: typeof projects[number], index: number }) {
   return <motion.article className={`project-row project-${project.id}`} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.16}} transition={{duration:.55,delay:index*.04}}>
     <span className="project-index">{project.number}<span> / {project.year}</span></span>
