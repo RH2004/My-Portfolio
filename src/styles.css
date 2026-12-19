@@ -111,4 +111,4 @@ h1 em,h2 em,.footer-main h2 em{font-weight:400;color:var(--green);font-style:ita
  .about-opening,.experience-row,.education-line{grid-template-columns:1fr;gap:16px}.about-opening{padding:25px 0 50px}.about-aside{gap:8px}.about-note{font-size:21px}.about-opening .about-lede{font-size:29px}.experience-row{gap:8px;padding:18px 0}.education-line{margin-top:45px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-\n.project-visual-link{display:block;min-width:0}\n
+\n.project-visual-link{display:block;min-width:0}\n\n.research-graphic img{display:block;width:100%;height:auto;mix-blend-mode:multiply}\n
