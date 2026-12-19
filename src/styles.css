@@ -237,3 +237,10 @@ h1 em,h2 em,.footer-main h2 em{font-weight:400;color:var(--green);font-style:ita
 .hero-intro{max-width:600px}
 @media(max-width:900px){.hero-grid-human{grid-template-columns:minmax(0,1fr) minmax(240px,.78fr);gap:28px}.hero-portrait{height:380px}}
 @media(max-width:680px){.hero{padding-top:20px;padding-bottom:20px}.hero-grid-human{grid-template-columns:1fr;gap:22px;padding:12px 0 18px}.hero-portrait{justify-self:stretch;width:100%;height:min(105vw,420px);max-height:420px;object-position:center 32%}.hero-copy h1{font-size:clamp(48px,13vw,70px)}}
+
+/* Keep the portrait's original 3:4 composition: the architecture is part of the photograph. */
+.hero-portrait{width:min(100%,440px);height:auto;aspect-ratio:3/4;overflow:hidden;background:var(--paper-deep)}
+.hero-portrait picture{display:block;width:100%;height:100%}
+.hero-portrait img{width:100%;height:100%;object-fit:cover;object-position:center center;filter:none}
+@media(max-width:900px){.hero-portrait{height:auto;aspect-ratio:3/4}}
+@media(max-width:680px){.hero-portrait{height:auto;aspect-ratio:3/4;max-height:none}}
