@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, AtSign, Github, Linkedin, Menu, MoveUpRight, X } from 'lucide-react'
+import { ArrowDownRight, ArrowLeft, ArrowUpRight, AtSign, Github, Linkedin, Menu, X } from 'lucide-react'
 import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { experience, projects, writing } from './data'
 
