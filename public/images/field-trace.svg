@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" role="img" aria-labelledby="title desc">
+<title id="title">Field trace</title>
+<desc id="desc">An original branching pen-plotter study: one path divides into smaller routes, suggesting exploration and connected systems.</desc>
+<rect width="620" height="430" fill="#f2eee4"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M310.0 385.0 L310.0 313.0" stroke="#9a5d43" stroke-width="1.80" opacity=".88"/>
+<path d="M310.0 313.0 L277.6 271.6" stroke="#506b59" stroke-width="1.80" opacity=".88"/>
+<path d="M277.6 271.6 L241.8 257.9" stroke="#506b59" stroke-width="1.80" opacity=".88"/>
+<path d="M241.8 257.9 L213.9 260.2" stroke="#506b59" stroke-width="1.80" opacity=".88"/>
+<path d="M241.8 257.9 L221.3 240.6" stroke="#9a5d43" stroke-width="1.05" opacity=".88"/>
+<path d="M277.6 271.6 L268.5 235.9" stroke="#506b59" stroke-width="1.05" opacity=".88"/>
+<path d="M268.5 235.9 L251.1 215.5" stroke="#506b59" stroke-width="1.05" opacity=".88"/>
+<path d="M268.5 235.9 L271.0 210.3" stroke="#506b59" stroke-width="1.05" opacity=".88"/>
+<path d="M310.0 313.0 L334.3 268.9" stroke="#506b59" stroke-width="1.05" opacity=".88"/>
+<path d="M334.3 268.9 L332.4 232.1" stroke="#506b59" stroke-width="1.05" opacity=".88"/>
+<path d="M332.4 232.1 L319.3 208.7" stroke="#9a5d43" stroke-width="1.05" opacity=".88"/>
+<path d="M332.4 232.1 L339.9 207.5" stroke="#506b59" stroke-width="1.05" opacity=".88"/>
+<path d="M334.3 268.9 L362.6 247.7" stroke="#506b59" stroke-width="1.05" opacity=".88"/>
+<path d="M362.6 247.7 L374.0 224.6" stroke="#506b59" stroke-width="1.05" opacity=".88"/>
+<path d="M362.6 247.7 L386.3 240.7" stroke="#506b59" stroke-width="1.05" opacity=".88"/>
+</g>
+<g fill="#f2eee4" stroke="#506b59" stroke-width="1.5">
+<circle cx="310.0" cy="313.0" r="3.2"/>
+<circle cx="241.8" cy="257.9" r="3.2"/>
+<circle cx="268.5" cy="235.9" r="3.2"/>
+<circle cx="334.3" cy="268.9" r="3.2"/>
+<circle cx="339.9" cy="207.5" r="3.2"/>
+<circle cx="386.3" cy="240.7" r="3.2"/>
+</g>
+<g fill="#77776d" font-family="monospace" font-size="8" letter-spacing="1.1"><text x="25" y="408">FIELD TRACE / 01</text><text x="490" y="24">GROWTH STUDY</text></g>
+</svg>
