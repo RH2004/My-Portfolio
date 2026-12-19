@@ -212,3 +212,16 @@ h1 em,h2 em,.footer-main h2 em{font-weight:400;color:var(--green);font-style:ita
  .about-opening{padding:20px 0 35px}
  .experience-row,.education-line{gap:10px}
 }
+
+/* Architecture diagrams: animated system maps, not decorative wireframes. */
+:root{--diagram-node:#e9e3d6}
+.project-visual{overflow:hidden;display:flex;align-items:center;justify-content:center;padding:14px 12px}
+.project-system-svg{display:block;width:100%;height:auto;max-height:245px;overflow:visible;color:var(--ink)}
+.diagram-overline{font-family:var(--mono);font-size:10px;letter-spacing:1.2px;fill:var(--muted)}
+.diagram-title{font-family:var(--mono);font-size:13px;font-weight:500;fill:var(--ink)}
+.diagram-detail{font-family:var(--mono);font-size:9px;letter-spacing:.15px;fill:var(--muted)}
+.system-diagram{overflow:hidden}
+.system-diagram .project-system-svg{max-height:none;margin:0 auto;padding:16px 0}
+.system-diagram>p{max-width:680px;margin:8px auto 0;font-size:14px;line-height:1.6;color:var(--muted)}
+@media(prefers-color-scheme:dark){:root{--diagram-node:#202a23}.project-visual{background:#19221c}.project-system-svg{color:var(--ink)}.diagram-title{fill:var(--ink)}.diagram-detail,.diagram-overline{fill:var(--muted)}}
+@media(max-width:680px){.project-system-svg{max-height:185px}.project-visual{padding:10px 4px}.diagram-overline{font-size:12px}.diagram-title{font-size:15px}.diagram-detail{font-size:10px}.system-diagram .project-system-svg{width:100%;padding:8px 0}.system-diagram>p{font-size:13px}}
