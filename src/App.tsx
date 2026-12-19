@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowDownRight, ArrowLeft, ArrowUpRight, AtSign, Github, Linkedin, Menu, X } from 'lucide-react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { ArrowDown, ArrowLeft, ArrowUpRight, AtSign, Github, Linkedin, Menu, X } from 'lucide-react'
 import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { experience, projects, writing } from './data'
 
@@ -19,172 +19,134 @@ function Header() {
   useEffect(() => setOpen(false), [location.pathname])
   const links = [['Work', '/work'], ['Research', '/research'], ['Writing', '/writing'], ['About', '/about']]
   return <header className="site-header">
-    <Link className="wordmark" to="/" aria-label="Reda Heddad, home"><span>RH</span><i>·</i></Link>
+    <Link className="wordmark" to="/" aria-label="Reda Heddad, home">reda<span>.</span></Link>
     <nav className="desktop-nav" aria-label="Main navigation">
       {links.map(([label, href]) => <NavLink key={href} to={href} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>{label}</NavLink>)}
     </nav>
-    <a className="header-contact" href={`mailto:${email}`}>Let’s talk <ArrowUpRight size={14} /></a>
-    <button className="mobile-toggle" onClick={() => setOpen(v => !v)} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X /> : <Menu />}</button>
-    <AnimatePresence>{open && <motion.nav className="mobile-nav" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} aria-label="Mobile navigation">
-      {links.map(([label, href]) => <NavLink key={href} to={href}>{label}<ArrowUpRight size={16} /></NavLink>)}
-      <a href={`mailto:${email}`}>Contact <ArrowUpRight size={16} /></a>
+    <a className="header-contact" href={`mailto:${email}`}>Get in touch <ArrowUpRight size={14}/></a>
+    <button className="mobile-toggle" onClick={() => setOpen(v => !v)} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X/> : <Menu/>}</button>
+    <AnimatePresence>{open && <motion.nav className="mobile-nav" initial={{opacity:0,y:-8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} aria-label="Mobile navigation">
+      {links.map(([label,href]) => <NavLink key={href} to={href}>{label}<ArrowUpRight size={16}/></NavLink>)}
+      <a href={`mailto:${email}`}>Contact <ArrowUpRight size={16}/></a>
     </motion.nav>}</AnimatePresence>
   </header>
 }
 
+function FolioMark({ className = '' }: { className?: string }) {
+  const reduce = useReducedMotion()
+  return <svg className={className} viewBox="0 0 620 430" role="img" aria-labelledby="folio-title">
+    <title id="folio-title">A generative branching line drawing, like a route being explored</title>
+    <defs>
+      <linearGradient id="branch-ink" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#9a5d43"/><stop offset=".52" stopColor="#506b59"/><stop offset="1" stopColor="#263d32"/></linearGradient>
+    </defs>
+    <g fill="none" stroke="url(#branch-ink)" strokeLinecap="round" strokeLinejoin="round">
+      <motion.path d="M44 376 C105 355 107 292 165 273 C215 257 213 201 263 180 C305 163 314 114 366 100 C414 87 438 45 500 36" strokeWidth="2.1" initial={reduce?false:{pathLength:0}} animate={{pathLength:1}} transition={{duration:1.8,ease:'easeInOut'}}/>
+      <motion.path d="M165 273 C139 229 108 219 84 181 C65 151 78 118 55 89 M263 180 C238 142 246 103 222 69 C207 47 185 39 176 17 M366 100 C350 65 365 39 351 14 M500 36 C530 63 552 64 584 59" strokeWidth="1.5" initial={reduce?false:{pathLength:0}} animate={{pathLength:1}} transition={{duration:1.35,delay:.35,ease:'easeInOut'}}/>
+      <motion.path d="M165 273 C203 292 224 322 226 362 C228 386 248 401 273 411 M263 180 C296 203 341 211 366 246 C385 273 379 308 410 328 M366 100 C407 120 435 145 445 181 C454 214 485 224 520 232 M84 181 C112 171 137 148 144 119 M222 69 C249 82 277 76 296 55 M351 14 C326 37 309 46 296 55 M584 59 C572 93 581 119 603 139" strokeWidth="1.2" initial={reduce?false:{pathLength:0}} animate={{pathLength:1}} transition={{duration:1.4,delay:.7,ease:'easeInOut'}}/>
+      <path d="M44 376 C88 393 116 401 142 418 M445 181 C427 166 411 159 394 157 M410 328 C446 343 463 371 461 404 M520 232 C550 214 568 191 574 164" strokeWidth="1" opacity=".55"/>
+    </g>
+    {[[44,376],[165,273],[263,180],[366,100],[500,36],[84,181],[222,69],[445,181],[410,328],[520,232],[273,411],[603,139]].map(([x,y],i)=><g key={i}><circle cx={x} cy={y} r={i<5?4:2.8} fill="#f2eee4" stroke={i%3===0?'#9a5d43':'#506b59'} strokeWidth="1.4"/>{i<5&&<circle cx={x} cy={y} r="9" fill="none" stroke="#506b59" strokeOpacity=".25"/></g>)}
+    <g className="drawing-notes" fill="currentColor"><text x="35" y="408">01 / TRACE</text><text x="467" y="20">FIG. A</text><text x="498" y="270">OPEN ENDS</text></g>
+  </svg>
+}
+
 function Footer() {
   return <footer className="footer">
-    <div className="footer-top"><span className="eyebrow">HAVE A GOOD PROBLEM?</span><a href={`mailto:${email}`} className="footer-cta">Let’s make it<br/><em>interesting.</em><ArrowUpRight size={32}/></a></div>
-    <div className="footer-bottom"><span>© {new Date().getFullYear()} Reda Heddad</span><span>Built with intent, not templates.</span><div className="socials"><a href={github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={16}/></a><a href={linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={16}/></a><a href={`mailto:${email}`} aria-label="Email"><AtSign size={16}/></a></div></div>
+    <div className="footer-main"><div><span className="eyebrow">A GOOD QUESTION IS A GOOD START</span><h2>Have something<br/><em>worth figuring out?</em></h2></div><a href={`mailto:${email}`} className="footer-link">Let’s talk <ArrowUpRight size={19}/></a></div>
+    <div className="footer-bottom"><span>© {new Date().getFullYear()} Reda Heddad</span><span>Made with curiosity and care.</span><div className="socials"><a href={github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={16}/></a><a href={linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={16}/></a><a href={`mailto:${email}`} aria-label="Email"><AtSign size={16}/></a></div></div>
   </footer>
 }
 
+function ProjectArtwork({ id }: { id: string }) {
+  if (id === 'runtime-contracts') return <svg viewBox="0 0 520 210" role="img" aria-label="Runtime contract system: agent actions pass through a monitor and executable rules"><g fill="none" stroke="currentColor" strokeWidth="1.3"><path d="M54 105H466M160 43V167M354 43V167" strokeDasharray="3 6" opacity=".4"/><rect x="24" y="72" width="112" height="66"/><rect x="204" y="54" width="112" height="102"/><rect x="384" y="72" width="112" height="66"/><path d="M136 105h68m112 0h68"/></g><g fill="currentColor" fontSize="10" fontFamily="monospace" textAnchor="middle"><text x="80" y="100">AGENT</text><text x="80" y="116">ACTION</text><text x="260" y="96">RUNTIME</text><text x="260" y="112">MONITOR</text><text x="260" y="128">+ CONTRACTS</text><text x="440" y="100">ALLOW /</text><text x="440" y="116">BLOCK</text></g><circle cx="170" cy="105" r="3" fill="#a65f45"/><circle cx="350" cy="105" r="3" fill="#a65f45"/></svg>
+  if (id === 'compas') return <svg viewBox="0 0 520 210" role="img" aria-label="Curriculum data flows through extraction, a knowledge graph, and an advisory interface"><g fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M80 105H440M160 105L260 50L360 105L260 160Z"/><path d="M160 105L260 160M260 50V160M360 105L260 50"/></g><g fill="#f2eee4" stroke="#506b59" strokeWidth="1.3"><circle cx="80" cy="105" r="26"/><circle cx="160" cy="105" r="8"/><circle cx="260" cy="50" r="18"/><circle cx="360" cy="105" r="8"/><circle cx="440" cy="105" r="26"/><circle cx="260" cy="160" r="12"/></g><g fill="currentColor" fontSize="9" fontFamily="monospace" textAnchor="middle"><text x="80" y="142">PDFs</text><text x="260" y="24">COURSES</text><text x="440" y="142">ADVICE</text><text x="260" y="193">SKILLS</text></g></svg>
+  if (id === 'qmoe') return <svg viewBox="0 0 520 210" role="img" aria-label="Hybrid quantum-classical routing across multiple expert pathways"><g fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M48 105C130 105 110 38 205 38S310 105 390 105M48 105C130 105 110 172 205 172S310 105 390 105M205 38C285 38 285 172 390 172M205 172C285 172 285 38 390 38"/></g><g fill="#f2eee4" stroke="#9a5d43" strokeWidth="1.3"><circle cx="48" cy="105" r="20"/><circle cx="205" cy="38" r="13"/><circle cx="205" cy="172" r="13"/><circle cx="390" cy="38" r="13"/><circle cx="390" cy="172" r="13"/><circle cx="472" cy="105" r="20"/></g><g fill="currentColor" fontSize="9" fontFamily="monospace" textAnchor="middle"><text x="48" y="140">INPUT</text><text x="205" y="15">EXPERT A</text><text x="205" y="201">EXPERT B</text><text x="390" y="15">EXPERT C</text><text x="390" y="201">EXPERT D</text><text x="472" y="140">MIX</text></g></svg>
+  return <svg viewBox="0 0 520 210" role="img" aria-label="Message lifecycle from publish through retry and dead-letter handling"><g fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M64 105H456M145 105V54H375V105M375 105V156H145V105" strokeDasharray="4 5"/><rect x="24" y="79" width="80" height="52"/><rect x="170" y="79" width="90" height="52"/><rect x="316" y="79" width="90" height="52"/><rect x="416" y="79" width="80" height="52"/></g><g fill="currentColor" fontSize="9" fontFamily="monospace" textAnchor="middle"><text x="64" y="109">PUBLISH</text><text x="215" y="109">CONSUME</text><text x="361" y="109">RETRY</text><text x="456" y="109">DLQ</text><text x="260" y="44">ACKNOWLEDGE</text><text x="260" y="180">REDELIVER</text></g></svg>
+}
+
 function ProjectRow({ project, index }: { project: typeof projects[number], index: number }) {
-  return <motion.div layoutId={`project-${project.id}`} className="project-row" initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ delay: index * .06, duration: .55 }}>
-    <span className="project-number">{project.number}</span>
-    <Link to={project.href} className="project-main" aria-label={`Read ${project.title}`}>
-      <span className="project-category">{project.category} <span>·</span> {project.year}</span>
-      <span className="project-title">{project.title}</span>
-      <span className="project-summary">{project.summary}</span>
-    </Link>
-    <Link to={project.href} className="project-arrow" aria-label={`Open ${project.title}`}><ArrowUpRight size={21}/></Link>
-  </motion.div>
+  return <motion.article className={`project-row project-${project.id}`} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.16}} transition={{duration:.55,delay:index*.04}}>
+    <span className="project-index">{project.number}<span> / {project.year}</span></span>
+    <Link to={project.href} className="project-visual" aria-label={`Explore ${project.title}`}><ProjectArtwork id={project.id}/><span className="visual-open"><ArrowUpRight size={17}/></span></Link>
+    <div className="project-copy"><span className="eyebrow">{project.category}</span><Link to={project.href} className="project-title" aria-label={`Read ${project.title}`}><span>{project.title}</span><ArrowUpRight size={18}/></Link><p>{project.summary}</p><div className="project-tags">{project.stack.map(tag=><span key={tag}>{tag}</span>)}</div></div>
+  </motion.article>
 }
 
 function Home() {
   return <main>
     <section className="hero page-wrap">
-      <div className="hero-meta"><span className="eyebrow">SOFTWARE ENGINEER / EMPIRICAL RESEARCHER</span><span className="availability"><i/> Casablanca · Working worldwide</span></div>
-      <h1>Making intelligent<br/>systems <em>make sense.</em></h1>
-      <div className="hero-bottom">
-        <p className="hero-intro">I’m Reda, a software engineer interested in the systems beneath the interface: reliable infrastructure, applied AI, and the careful work of turning research into something that holds up.</p>
-        <a href="#selected-work" className="scroll-cue"><span>SCROLL TO EXPLORE</span><ArrowDownRight size={19}/></a>
+      <div className="hero-kicker"><span className="eyebrow">SOFTWARE ENGINEER · EMPIRICAL RESEARCHER</span><span className="location-note">CASABLANCA, MOROCCO <i/> OPEN TO THE WORLD</span></div>
+      <div className="hero-grid">
+        <div className="hero-copy"><p className="hero-index">A PRACTICE OF BUILDING & QUESTIONING <span>— 2026</span></p><h1>Curious about<br/>what makes<br/><em>systems hold.</em></h1><p className="hero-intro">I’m Reda. I build dependable software and study the behaviour of intelligent systems, moving between engineering practice, applied AI, and empirical research.</p><div className="hero-actions"><Link to="/work" className="button-link">Explore selected work <ArrowUpRight size={16}/></Link><a href={`mailto:${email}`} className="quiet-link">Start a conversation</a></div></div>
+        <div className="hero-figure"><div className="figure-top"><span>FIELD DRAWING / 01</span><span>TRACE → TEST → REFINE</span></div><FolioMark className="hero-drawing"/><div className="figure-bottom"><span>AN OPEN SYSTEM OF QUESTIONS</span><span>31° 37′ N / 08° 00′ W</span></div></div>
       </div>
-      <div className="hero-art" aria-label="Abstract diagram of interconnected system layers">
-        <div className="art-caption">A SYSTEMS-LEVEL VIEW <span>FIG. 01</span></div>
-        <svg viewBox="0 0 1100 300" role="img" aria-labelledby="art-title">
-          <title id="art-title">A connected system diagram with interface, logic, and infrastructure layers</title>
-          <defs><linearGradient id="lineFade" x1="0" x2="1"><stop stopColor="#b9b5a9" stopOpacity=".12"/><stop offset=".5" stopColor="#58745f"/><stop offset="1" stopColor="#b9b5a9" stopOpacity=".12"/></linearGradient></defs>
-          <path d="M50 150 H1050 M180 45 V255 M550 25 V275 M920 45 V255" stroke="url(#lineFade)" strokeWidth="1" fill="none"/>
-          <path d="M180 150 L550 70 L920 150 L550 230 Z" fill="none" stroke="#8a9a84" strokeWidth="1.2"/>
-          <path d="M180 150 L550 150 L920 150 M550 70 V230" stroke="#8a9a84" strokeWidth="1" strokeDasharray="3 7" fill="none"/>
-          {[[180,150],[550,70],[920,150],[550,230],[550,150]].map(([cx,cy],i)=><g key={i}><circle cx={cx} cy={cy} r={i===4?17:10} fill="#f3f1eb" stroke="#45664f" strokeWidth="1.5"/><circle cx={cx} cy={cy} r="3" fill="#45664f"/></g>)}
-          <g fill="#79786e" fontSize="10" fontFamily="DM Mono, monospace" letterSpacing="2"><text x="180" y="119" textAnchor="middle">INTERFACE</text><text x="550" y="39" textAnchor="middle">REASONING</text><text x="920" y="119" textAnchor="middle">INFRASTRUCTURE</text><text x="550" y="267" textAnchor="middle">EVIDENCE</text><text x="550" y="185" textAnchor="middle">SYSTEM</text></g>
-          <circle r="4" fill="#45664f"><animateMotion dur="7s" repeatCount="indefinite" path="M180 150 L550 70 L920 150 L550 230 Z"/></circle>
-        </svg>
-      </div>
+      <div className="hero-foot"><span>ENGINEERING / RESEARCH / WRITING</span><a href="#selected-work">SCROLL TO EXPLORE <ArrowDown size={14}/></a></div>
     </section>
 
-    <section className="intro-strip page-wrap">
-      <span className="eyebrow">01 / THE THROUGH-LINE</span>
-      <p>Curiosity is the starting point.<br/><em>Reliability is the standard.</em></p>
-      <span className="strip-note">I move between building products and asking harder questions about how software behaves.</span>
-    </section>
+    <section className="thesis-strip"><div className="page-wrap thesis-inner"><span className="eyebrow">THE THROUGH-LINE</span><p>Understand the system.<br/><em>Then make it better.</em></p><span className="thesis-note">From dependable infrastructure to agent behaviour, I’m interested in what happens when ideas meet real constraints.</span></div></section>
 
     <section className="work-section page-wrap" id="selected-work">
-      <div className="section-heading"><div><span className="eyebrow">02 / SELECTED WORK</span><h2>Things made<br/><em>to hold up.</em></h2></div><Link to="/work" className="text-link">All projects <ArrowUpRight size={15}/></Link></div>
-      <div className="project-list">{projects.map((project, i) => <ProjectRow key={project.id} project={project} index={i}/>)}</div>
+      <div className="section-heading"><div><span className="eyebrow">01 / SELECTED WORK</span><h2>Questions turned<br/><em>into working things.</em></h2></div><Link to="/work" className="text-link">All projects <ArrowUpRight size={15}/></Link></div>
+      <div className="project-list">{projects.map((project,i)=><ProjectRow key={project.id} project={project} index={i}/>)}</div>
     </section>
 
-    <section className="research-band">
-      <div className="page-wrap research-band-inner">
-        <span className="eyebrow">03 / RESEARCH NOTES</span>
-        <div><h2>Less hand-waving.<br/><em>More evidence.</em></h2><p>My research interests sit around agent reliability, applied machine learning, and the practical boundaries between promising ideas and dependable systems.</p><Link to="/research" className="text-link light-link">Explore research <ArrowUpRight size={15}/></Link></div>
-        <span className="band-index">R—01</span>
-      </div>
-    </section>
+    <section className="research-band"><div className="page-wrap research-inner"><div><span className="eyebrow">02 / RESEARCH</span><span className="research-mark">R—01</span></div><div className="research-content"><h2>Claims are easy.<br/><em>Evidence takes work.</em></h2><p>My research asks how intelligent systems behave under constraints, and how we can test those behaviours without overstating what the results prove.</p><Link to="/research" className="light-link">Research notes <ArrowUpRight size={15}/></Link></div><div className="research-graphic"><FolioMark/></div></div></section>
 
-    <section className="writing-feature page-wrap">
-      <span className="eyebrow">04 / FROM THE NOTEBOOK</span>
-      <div className="writing-feature-body"><span className="writing-kicker">{writing.publication} <i/> {writing.date}</span><a href={writing.href} target="_blank" rel="noreferrer" className="writing-title">{writing.title}<ArrowUpRight size={23}/></a><p>{writing.subtitle}</p></div>
-    </section>
+    <section className="writing-feature page-wrap"><div className="writing-side"><span className="eyebrow">03 / FIELD NOTES</span><span className="writing-volume">BEYOND THE ABSTRACTION<br/>VOL. 01 — DEC 2026</span></div><div className="writing-main"><span className="writing-kicker">{writing.publication} <i/> {writing.date}</span><a href={writing.href} target="_blank" rel="noreferrer" className="writing-title">{writing.title}<ArrowUpRight size={20}/></a><p>{writing.subtitle}</p><a href={writing.href} target="_blank" rel="noreferrer" className="text-link">Read the article <ArrowUpRight size={14}/></a></div></section>
   </main>
 }
 
 function WorkIndex() {
-  return <main className="page-wrap inner-page">
-    <div className="page-intro"><span className="eyebrow">SELECTED WORK / 2025—26</span><h1>Build, test,<br/><em>understand.</em></h1><p>A selection of engineering and research projects. Each one starts with a question about how a system should behave, then follows it into implementation.</p></div>
-    <div className="project-list full-list">{projects.map((p,i)=><ProjectRow key={p.id} project={p} index={i}/>)}</div>
-    <div className="index-footnote">A note on scope: some work is collaborative or private. Project pages distinguish public artefacts from high-level summaries.</div>
-  </main>
+  return <main className="page-wrap inner-page"><div className="page-heading"><span className="eyebrow">SELECTED WORK / 2025—26</span><h1>Build. Test.<br/><em>Understand.</em></h1><p>Four projects, different questions. Research, product engineering, and the details that make systems dependable.</p></div><div className="project-list full-list">{projects.map((p,i)=><ProjectRow key={p.id} project={p} index={i}/>)}</div><p className="scope-note">Some work is collaborative or private. Project pages distinguish public artefacts from high-level summaries.</p></main>
 }
 
-
-function ExplodedView({ project }: { project: typeof projects[number] }) {
-  return <div className="exploded-view" aria-label="An exploded view of the system layers">
-    <div className="exploded-caption"><span className="eyebrow">SYSTEM ANATOMY</span><span className="eyebrow">FIG. {project.number}</span></div>
-    <svg viewBox="0 0 900 250" role="img" aria-labelledby="layers-title">
-      <title id="layers-title">Three separated layers of a software system</title>
-      <g fill="none" stroke="#9b9d90" strokeWidth="1">
-        <path d="M110 64 L450 20 L790 64 L450 108 Z" fill="#e9e7de" stroke="#8b9885"/>
-        <path d="M110 124 L450 80 L790 124 L450 168 Z" fill="#dedfd5" stroke="#8b9885"/>
-        <path d="M110 184 L450 140 L790 184 L450 228 Z" fill="#d2d6cb" stroke="#8b9885"/>
-        <path d="M450 108V80 M450 168V140" strokeDasharray="3 6"/>
-      </g>
-      <motion.g initial={{ y: -16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .65, delay: .12 }}>
-        <path d="M110 64 L450 20 L790 64 L450 108 Z" fill="#f3f1eb" stroke="#45664f" strokeWidth="1.3"/>
-        <text x="450" y="62" textAnchor="middle" fill="#30372f" fontSize="11" fontFamily="DM Mono, monospace" letterSpacing="2">APPLICATION</text>
-      </motion.g>
-      <motion.g initial={{ y: 13, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .65, delay: .25 }}>
-        <path d="M110 124 L450 80 L790 124 L450 168 Z" fill="#e8e8df" stroke="#7d8b78" strokeWidth="1.3"/>
-        <text x="450" y="122" textAnchor="middle" fill="#30372f" fontSize="11" fontFamily="DM Mono, monospace" letterSpacing="2">LOGIC & ORCHESTRATION</text>
-      </motion.g>
-      <motion.g initial={{ y: 25, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .65, delay: .38 }}>
-        <path d="M110 184 L450 140 L790 184 L450 228 Z" fill="#dce1d7" stroke="#45664f" strokeWidth="1.3"/>
-        <text x="450" y="182" textAnchor="middle" fill="#30372f" fontSize="11" fontFamily="DM Mono, monospace" letterSpacing="2">DATA & INFRASTRUCTURE</text>
-      </motion.g>
-    </svg>
-    <p>Separate concerns. Explicit boundaries. One coherent system.</p>
-  </div>
+function SystemDiagram({ id }: { id: string }) {
+  return <div className={`system-diagram diagram-${id}`}><div className="diagram-heading"><span className="eyebrow">SYSTEM STUDY</span><span className="eyebrow">FIG. {projects.find(p=>p.id===id)?.number}</span></div><ProjectArtwork id={id}/><p>{id==='runtime-contracts'?'Agent action → runtime monitor → explicit enforcement.':id==='compas'?'Documents become structured relationships, then navigable academic guidance.':id==='qmoe'?'A research hypothesis about routing across hybrid expert pathways.':'Publish, consume, retry, acknowledge, and route failures deliberately.'}</p></div>
 }
 
 function ProjectDetail() {
-  const { id } = useParams()
-  const project = projects.find(p => p.id === id)
-  if (!project) return <NotFound/>
-  return <main className="page-wrap detail-page">
-    <Link to="/work" className="back-link"><ArrowLeft size={15}/> All work</Link>
-    <motion.div layoutId={`project-${project.id}`} className="detail-head"><span className="eyebrow">{project.category} / {project.year}</span><h1>{project.title}</h1><p>{project.summary}</p></motion.div>
-    <div className="detail-rule"><span>PROJECT {project.number}</span><span>{project.stack.join(' / ')}</span></div>
-    <ExplodedView project={project}/>
-    <section className="detail-content"><div className="detail-label">OVERVIEW</div><div><p className="detail-lede">{project.detail}</p><h2>What the work involved</h2><ul className="detail-points">{project.points.map(point=><li key={point}>{point}</li>)}</ul>{project.note && <p className="detail-note">{project.note}</p>}{project.external && <a className="detail-external" href={project.external} target="_blank" rel="noreferrer">Explore the repository <ArrowUpRight size={16}/></a>}</div></section>
-    <div className="next-project"><span className="eyebrow">KEEP EXPLORING</span>{projects[(projects.findIndex(p=>p.id===id)+1)%projects.length] && <Link to={projects[(projects.findIndex(p=>p.id===id)+1)%projects.length].href}>{projects[(projects.findIndex(p=>p.id===id)+1)%projects.length].title}<ArrowUpRight size={19}/></Link>}</div>
+  const {id=''}=useParams()
+  const project=projects.find(p=>p.id===id)
+  if(!project) return <NotFound/>
+  const index=projects.findIndex(p=>p.id===id)
+  const next=projects[(index+1)%projects.length]
+  return <main className="page-wrap detail-page"><Link to="/work" className="back-link"><ArrowLeft size={15}/> All work</Link>
+    <motion.div layoutId={`project-title-${project.id}`} className="detail-head"><span className="eyebrow">{project.category} / {project.year}</span><h1>{project.title}</h1><p>{project.summary}</p></motion.div>
+    <div className="detail-meta"><span>PROJECT {project.number}</span><span>{project.stack.join(' · ')}</span></div>
+    <SystemDiagram id={project.id}/>
+    <section className="detail-body"><div className="detail-label"><span className="eyebrow">OVERVIEW</span><span>01 — 03</span></div><div><p className="detail-lede">{project.detail}</p><h2>What the work involved</h2><ul>{project.points.map(point=><li key={point}>{point}</li>)}</ul>{project.note&&<p className="detail-note">{project.note}</p>}{project.external&&<a className="text-link" href={project.external} target="_blank" rel="noreferrer">Explore the public repository <ArrowUpRight size={15}/></a>}</div></section>
+    <div className="next-project"><span className="eyebrow">NEXT INVESTIGATION</span><Link to={next.href}>{next.title}<ArrowUpRight size={18}/></Link></div>
   </main>
 }
 
 function Research() {
-  return <main className="page-wrap inner-page">
-    <div className="page-intro"><span className="eyebrow">RESEARCH / QUESTIONS BEFORE CLAIMS</span><h1>Curiosity,<br/><em>with controls.</em></h1><p>I’m drawn to research that meets implementation: ideas that can be made precise, tested against evidence, and understood with their limitations intact.</p></div>
-    <div className="research-entry"><span className="entry-date">2026 · AI SAFETY</span><div><h2>Runtime contracts for coding agents</h2><p>Investigating whether executable runtime constraints can improve the reliability of coding agents beyond prompt-level instructions. The work combines a reproducible protocol, explicit violation checks, and paired experimental runs.</p><div className="research-metric"><strong>104</strong><span>paired runs in the reported evaluation</span><strong>0</strong><span>oracle-detected violations in the enforced condition</span></div><p className="small-note">These findings are bounded to the evaluated tasks and setup. They should not be read as a general safety guarantee.</p><a href="https://arxiv.org/abs/2611.19549" target="_blank" rel="noreferrer" className="text-link">Read the paper <ArrowUpRight size={15}/></a></div></div>
-    <div className="research-entry"><span className="entry-date">2025–26 · QUANTUM ML</span><div><h2>Quantum-enhanced mixture of experts</h2><p>Collaborative exploration of interference-based routing in hybrid quantum-classical mixture-of-experts systems. The work asks how quantum mechanisms might shape expert selection, with experiments designed to examine behaviour rather than assume an advantage.</p><a href="https://github.com/RH2004/QMoE" target="_blank" rel="noreferrer" className="text-link">Explore the research <ArrowUpRight size={15}/></a></div></div>
-    <div className="research-principle"><span className="eyebrow">A WORKING PRINCIPLE</span><p>Interesting results deserve careful boundaries. A useful experiment says not only what happened, but also what it cannot yet tell us.</p></div>
+  return <main className="page-wrap inner-page"><div className="page-heading"><span className="eyebrow">RESEARCH / QUESTIONS BEFORE CLAIMS</span><h1>Curiosity,<br/><em>with controls.</em></h1><p>Research is where an interesting intuition has to become a precise question, a testable method, and a result with honest boundaries.</p></div>
+    <article className="research-feature"><div className="research-feature-art"><FolioMark/></div><div className="research-feature-copy"><span className="eyebrow">2026 / AI SAFETY</span><h2>Beyond Prompts</h2><p className="research-lede">Runtime contracts for coding agents.</p><p>Can executable constraints improve agent reliability beyond prompt-level instructions? This work tests runtime enforcement as an engineering control through a reproducible protocol, paired runs, and explicit violation checks.</p><div className="finding-line"><div><strong>104</strong><span>paired runs</span></div><div><strong>0</strong><span>oracle-detected violations in the enforced condition</span></div><div><strong>31 pp</strong><span>reduction in violating runs in the third study</span></div></div><p className="small-note">Bounded evidence from targeted tasks, a small fixture, and inexpensive models. Not a general safety guarantee.</p><div className="link-row"><a href="https://arxiv.org/abs/2611.19549" target="_blank" rel="noreferrer" className="text-link">Read the paper <ArrowUpRight size={14}/></a><a href="https://github.com/RH2004/Beyond-Prompts-Runtime-Contracts-for-Coding-Agents" target="_blank" rel="noreferrer" className="text-link">Repository <ArrowUpRight size={14}/></a></div></div></article>
+    <article className="research-secondary"><span className="eyebrow">2025—26 / QUANTUM MACHINE LEARNING</span><div><h2>Quantum-Enhanced Mixture of Experts</h2><p>Collaborative exploration of interference-based routing in hybrid quantum-classical mixture-of-experts systems. The work investigates behaviour through experiments rather than assuming a quantum advantage.</p><a href="https://github.com/RH2004/QMoE" target="_blank" rel="noreferrer" className="text-link">Explore the research <ArrowUpRight size={14}/></a></div><ProjectArtwork id="qmoe"/></article>
+    <div className="research-principle"><span className="eyebrow">A WORKING PRINCIPLE</span><p>An interesting result is only as useful as the boundaries around it.</p></div>
   </main>
 }
 
 function Writing() {
-  return <main className="page-wrap inner-page">
-    <div className="page-intro"><span className="eyebrow">WRITING / BEYOND THE ABSTRACTION</span><h1>Engineering,<br/><em>explained.</em></h1><p>Notes on the decisions, trade-offs, and failure modes behind the software we rely on. Written to clarify my own thinking and share what I learn along the way.</p></div>
-    <a className="article-row" href={writing.href} target="_blank" rel="noreferrer"><span className="entry-date">DEC 2026 / DISTRIBUTED SYSTEMS</span><div><span className="article-publication">{writing.publication}</span><h2>{writing.title}</h2><p>{writing.subtitle}</p></div><ArrowUpRight className="article-arrow"/></a>
-    <div className="writing-note"><span className="eyebrow">THE INTENT</span><p>Technical writing as a form of engineering practice: make the implicit explicit, explain the failure path, and leave the reader with something they can use.</p></div>
+  return <main className="page-wrap inner-page"><div className="page-heading"><span className="eyebrow">WRITING / BEYOND THE ABSTRACTION</span><h1>Make the implicit<br/><em>explicit.</em></h1><p>Technical writing as a way to understand the decisions, trade-offs, and failure paths behind the software we rely on.</p></div>
+    <a className="article-feature" href={writing.href} target="_blank" rel="noreferrer"><div className="article-index"><span className="eyebrow">FIELD NOTE 001</span><span>DECEMBER 2026</span></div><div><span className="article-publication">{writing.publication}</span><h2>{writing.title}</h2><p>{writing.subtitle}</p><span className="text-link">Read on Substack <ArrowUpRight size={14}/></span></div><ProjectArtwork id="reliable-processing"/></a>
   </main>
 }
 
 function About() {
-  return <main className="page-wrap inner-page about-page">
-    <div className="page-intro"><span className="eyebrow">A LITTLE CONTEXT / REDA HEDDAD</span><h1>Engineer by craft.<br/><em>Researcher by instinct.</em></h1><p>I’m a computer science graduate from Al Akhawayn University, with a focus in Big Data Analysis and a minor in Business Administration. I graduated summa cum laude in June 2026.</p></div>
-    <section className="about-columns"><div><span className="eyebrow">HOW I THINK</span></div><div><p className="about-lede">I like work that sits between abstraction and reality: where a clean idea has to survive messy data, imperfect infrastructure, ambiguous requirements, and the expectations of actual people.</p><p>That perspective has taken me from building data-intensive academic tools to studying runtime controls for coding agents, and from backend reliability to writing about the engineering choices in between.</p><p>I value clear reasoning, measured claims, and software that behaves predictably when conditions stop being ideal.</p></div></section>
-    <section className="experience-section"><span className="eyebrow">EXPERIENCE / A FEW CHAPTERS</span>{experience.map(item=><div className="experience-row" key={item.company}><span>{item.date}</span><div><h3>{item.role}</h3><strong>{item.company}</strong><p>{item.description}</p></div></div>)}</section>
+  return <main className="page-wrap inner-page about-page"><div className="page-heading"><span className="eyebrow">A LITTLE CONTEXT / REDA HEDDAD</span><h1>Engineer by craft.<br/><em>Curious by nature.</em></h1><p>Computer science graduate, software engineer, and empirical researcher based in Morocco.</p></div>
+    <section className="about-opening"><div className="about-aside"><span className="eyebrow">OUTSIDE THE JOB TITLE</span><span className="about-note">A practice of paying attention.</span></div><div><p className="about-lede">I like work that sits between abstraction and reality: where a clean idea has to survive messy data, imperfect infrastructure, ambiguous requirements, and the expectations of actual people.</p><p>That perspective has taken me from building data-intensive academic tools to studying runtime controls for coding agents, and from backend reliability to writing about the engineering choices in between.</p><p>I value clear reasoning, measured claims, and software that behaves predictably when conditions stop being ideal.</p></div></section>
+    <section className="experience-section"><div className="section-label"><span className="eyebrow">EXPERIENCE</span><span className="eyebrow">SELECTED CHAPTERS</span></div>{experience.map(item=><div className="experience-row" key={item.company+item.role}><span>{item.date}</span><div><h3>{item.role}</h3><strong>{item.company}</strong><p>{item.description}</p></div></div>)}</section>
     <section className="education-line"><span className="eyebrow">EDUCATION</span><div><h3>Al Akhawayn University</h3><p>BSc Computer Science · Big Data Analysis specialization · Business Administration minor</p><p>Summa Cum Laude · June 2026</p><p className="education-extra">Exchange semester · University of Helsinki · Spring 2025</p></div></section>
   </main>
 }
 
-function NotFound() {
-  return <main className="page-wrap not-found"><span className="eyebrow">404 / WRONG TURN</span><h1>This page<br/><em>isn't here.</em></h1><Link to="/" className="text-link"><ArrowLeft size={15}/> Back home</Link></main>
-}
+function NotFound() { return <main className="page-wrap not-found"><span className="eyebrow">404 / WRONG TURN</span><h1>This page<br/><em>isn’t here.</em></h1><Link to="/" className="text-link"><ArrowLeft size={15}/> Back home</Link></main> }
 
 function App() {
   usePageTop()
-  return <><Header/><AnimatePresence mode="wait"><motion.div key={useLocation().pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -5 }} transition={{ duration: .28 }}><Routes><Route path="/" element={<Home/>}/><Route path="/work" element={<WorkIndex/>}/><Route path="/work/:id" element={<ProjectDetail/>}/><Route path="/research" element={<Research/>}/><Route path="/writing" element={<Writing/>}/><Route path="/about" element={<About/>}/><Route path="*" element={<NotFound/>}/></Routes></motion.div></AnimatePresence><Footer/></>
+  const location=useLocation()
+  return <><Header/><AnimatePresence mode="wait"><motion.div key={location.pathname} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-5}} transition={{duration:.24}}><Routes><Route path="/" element={<Home/>}/><Route path="/work" element={<WorkIndex/>}/><Route path="/work/:id" element={<ProjectDetail/>}/><Route path="/research" element={<Research/>}/><Route path="/writing" element={<Writing/>}/><Route path="/about" element={<About/>}/><Route path="*" element={<NotFound/>}/></Routes></motion.div></AnimatePresence><Footer/></>
 }
 
 export default App
