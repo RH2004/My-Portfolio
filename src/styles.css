@@ -179,3 +179,8 @@ h1 em,h2 em,.footer-cta em{font-weight:400;color:var(--green);font-style:italic}
  .education-line{margin-top:55px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Exploded-view case-study motif */
+.exploded-view{padding:36px 0 32px;border-bottom:1px solid var(--line);overflow:hidden}.exploded-caption{display:flex;justify-content:space-between;align-items:center;color:var(--green)}.exploded-view svg{display:block;width:100%;height:auto;margin:8px 0 0}.exploded-view>p{font-family:var(--mono);font-size:9px;letter-spacing:1.2px;text-align:center;color:var(--muted);margin:0}.detail-head{transform-origin:left center}.project-row{transform-origin:left center}
+@media(max-width:640px){.exploded-view{padding:25px 0}.exploded-view svg{width:130%;max-width:none;margin-left:-15%}.exploded-view>p{font-size:8px}}
