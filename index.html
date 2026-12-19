@@ -10,15 +10,13 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
     <meta property="og:title" content="Reda Heddad — Engineer & Researcher" />    <meta property="og:description" content="Building dependable software and studying intelligent systems." />    <title>Reda Heddad — Engineer & Researcher</title>
     <script>
-      try {
-        const redirect = sessionStorage.getItem('gh-pages-redirect')
-        if (redirect) {
-          sessionStorage.removeItem('gh-pages-redirect')
-          if (redirect.startsWith('/My-Portfolio/')) {
-            window.history.replaceState(null, '', redirect)
-          }
-        }
-      } catch {}
+      // Restore deep links after GitHub Pages serves its custom 404 fallback.
+      // The redirect is carried in the URL, so this works without sessionStorage.
+      const params = new URLSearchParams(window.location.search)
+      const requestedPath = params.get('p')
+      if (requestedPath && requestedPath.startsWith('/') && !requestedPath.startsWith('//')) {
+        window.history.replaceState(null, '', '/My-Portfolio' + requestedPath)
+      }
     </script>
   </head>
   <body>
