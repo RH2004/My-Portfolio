@@ -126,6 +126,12 @@ export const experience = [
     description: 'Supported students in programming and computer science through individual and group tutoring.'
   },
   {
+    date: 'Fall 2023',
+    role: 'Peer Mentor',
+    company: 'Center for Learning Excellence',
+    description: 'Provided peer mentoring and academic support, helping students work through course material and strengthen their understanding.'
+  },
+  {
     date: 'Jan 2024 — Jun 2024',
     role: 'Learning Fellow',
     company: 'Center for Teaching and Learning',
