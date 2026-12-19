@@ -45,7 +45,7 @@ export const projects: Project[] = [
     stack: ['FastAPI', 'GraphQL', 'Neo4j', 'MongoDB'],
     href: '/work/compas',
     featured: true,
-    detail: 'A capstone product exploring how academic catalogues can become structured, navigable knowledge. COMPAS combines document extraction, curriculum modelling, graph relationships, and application APIs to support course discovery and academic planning.',
+    detail: 'A capstone product exploring how academic catalogues can become structured, navigable knowledge. COMPAS (Curriculum Optimization, Mapping, Planning & Advisory System) combines document extraction, curriculum modelling, graph relationships, and application APIs to support course discovery and academic planning.',
     points: [
       'Designed a multi-stage pipeline for extracting and normalising information from university documents.',
       'Modelled relationships among degrees, courses, prerequisites, and skills in a graph database.',
@@ -96,22 +96,40 @@ export const projects: Project[] = [
 
 export const experience = [
   {
-    date: '2026 — Now',
-    role: 'Full-stack Software Engineer',
+    date: 'Jul 2026 — Now',
+    role: 'Full-Stack Software Engineer',
     company: 'Devicom',
-    description: 'Building and maintaining production web applications across frontend and backend workflows.'
+    description: 'Developing and maintaining enterprise applications across backend services, frontend workflows, relational data, and deployment processes.'
   },
   {
-    date: '2025 — 2026',
-    role: 'Software Engineering Intern',
-    company: 'neoCedrus',
-    description: 'Contributed to software development in a professional engineering environment.'
+    date: 'Jan 2026 — Jun 2026',
+    role: 'Software Engineer (Part-Time)',
+    company: 'neoCedrus · Center for Learning Excellence',
+    description: 'Contributed to the development, deployment, and maintenance of production-ready IT solutions for the university and its stakeholders.'
   },
   {
-    date: '2025',
-    role: 'Intern',
-    company: 'MSME-AFRETEC',
-    description: 'Worked on technology and innovation initiatives in a regional ecosystem.'
+    date: 'Jul 2025 — Sep 2025',
+    role: 'MSME Intern · AFRETEC',
+    company: 'ID Communication',
+    description: 'Worked on performance analytics initiatives, CRM workflows, and data pipelines supporting business intelligence and reporting.'
+  },
+  {
+    date: 'Jan 2025 — Feb 2025',
+    role: 'Full-Stack Development Intern',
+    company: 'SaiKet Systems',
+    description: 'Designed and deployed full-stack applications, contributing to API integration, database optimisation, and the DevConnect platform.'
+  },
+  {
+    date: 'Jun 2024 — Jan 2026',
+    role: 'Peer Tutor (Part-Time)',
+    company: 'Center for Learning Excellence',
+    description: 'Supported students in programming and computer science through individual and group tutoring.'
+  },
+  {
+    date: 'Jan 2024 — Jun 2024',
+    role: 'Learning Fellow',
+    company: 'Center for Teaching and Learning',
+    description: 'Supported students in challenging coursework and worked with faculty to facilitate in-class learning.'
   }
 ]
 
