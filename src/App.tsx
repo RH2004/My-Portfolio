@@ -201,7 +201,7 @@ function NotFound() { return <main className="page-wrap not-found"><span classNa
 function App() {
   usePageTop()
   const location=useLocation()
-  return <><Header/><AnimatePresence mode="wait"><motion.div key={location.pathname} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-5}} transition={{duration:.24}}><Routes><Route path="/" element={<Home/>}/><Route path="/work" element={<Suspense fallback={<main className="page-wrap inner-page"><p>Loading selected work…</p></main>}><WorkPage/></Suspense>}/><Route path="/work/:id" element={<ProjectDetail/>}/><Route path="/research" element={<Research/>}/><Route path="/writing" element={<Writing/>}/><Route path="/about" element={<About/>}/><Route path="*" element={<NotFound/>}/></Routes></motion.div></AnimatePresence><Footer/></>
+  return <><Header/><motion.div key={location.pathname} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:.2}}><Routes location={location}><Route path="/" element={<Home/>}/><Route path="/work" element={<Suspense fallback={<main className="page-wrap inner-page"><p>Loading selected work…</p></main>}><WorkPage/></Suspense>}/><Route path="/work/:id" element={<ProjectDetail/>}/><Route path="/research" element={<Research/>}/><Route path="/writing" element={<Writing/>}/><Route path="/about" element={<About/>}/><Route path="*" element={<NotFound/>}/></Routes></motion.div><Footer/></>
 }
 
 export default App
