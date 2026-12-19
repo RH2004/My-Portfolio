@@ -6,7 +6,7 @@ import { experience, projects, writing } from './data'
 
 const email = 'redaheddad2004@gmail.com'
 const github = 'https://github.com/RH2004'
-const linkedin = 'https://www.linkedin.com/'
+const linkedin = 'https://www.linkedin.com/in/reda-heddad-7bb686258/'
 
 function usePageTop() {
   const { pathname } = useLocation()
@@ -40,7 +40,7 @@ function Footer() {
 }
 
 function ProjectRow({ project, index }: { project: typeof projects[number], index: number }) {
-  return <motion.div className="project-row" initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ delay: index * .06, duration: .55 }}>
+  return <motion.div layoutId={`project-${project.id}`} className="project-row" initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ delay: index * .06, duration: .55 }}>
     <span className="project-number">{project.number}</span>
     <Link to={project.href} className="project-main" aria-label={`Read ${project.title}`}>
       <span className="project-category">{project.category} <span>·</span> {project.year}</span>
@@ -109,14 +109,44 @@ function WorkIndex() {
   </main>
 }
 
+
+function ExplodedView({ project }: { project: typeof projects[number] }) {
+  return <div className="exploded-view" aria-label="An exploded view of the system layers">
+    <div className="exploded-caption"><span className="eyebrow">SYSTEM ANATOMY</span><span className="eyebrow">FIG. {project.number}</span></div>
+    <svg viewBox="0 0 900 250" role="img" aria-labelledby="layers-title">
+      <title id="layers-title">Three separated layers of a software system</title>
+      <g fill="none" stroke="#9b9d90" strokeWidth="1">
+        <path d="M110 64 L450 20 L790 64 L450 108 Z" fill="#e9e7de" stroke="#8b9885"/>
+        <path d="M110 124 L450 80 L790 124 L450 168 Z" fill="#dedfd5" stroke="#8b9885"/>
+        <path d="M110 184 L450 140 L790 184 L450 228 Z" fill="#d2d6cb" stroke="#8b9885"/>
+        <path d="M450 108V80 M450 168V140" strokeDasharray="3 6"/>
+      </g>
+      <motion.g initial={{ y: -16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .65, delay: .12 }}>
+        <path d="M110 64 L450 20 L790 64 L450 108 Z" fill="#f3f1eb" stroke="#45664f" strokeWidth="1.3"/>
+        <text x="450" y="62" textAnchor="middle" fill="#30372f" fontSize="11" fontFamily="DM Mono, monospace" letterSpacing="2">APPLICATION</text>
+      </motion.g>
+      <motion.g initial={{ y: 13, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .65, delay: .25 }}>
+        <path d="M110 124 L450 80 L790 124 L450 168 Z" fill="#e8e8df" stroke="#7d8b78" strokeWidth="1.3"/>
+        <text x="450" y="122" textAnchor="middle" fill="#30372f" fontSize="11" fontFamily="DM Mono, monospace" letterSpacing="2">LOGIC & ORCHESTRATION</text>
+      </motion.g>
+      <motion.g initial={{ y: 25, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .65, delay: .38 }}>
+        <path d="M110 184 L450 140 L790 184 L450 228 Z" fill="#dce1d7" stroke="#45664f" strokeWidth="1.3"/>
+        <text x="450" y="182" textAnchor="middle" fill="#30372f" fontSize="11" fontFamily="DM Mono, monospace" letterSpacing="2">DATA & INFRASTRUCTURE</text>
+      </motion.g>
+    </svg>
+    <p>Separate concerns. Explicit boundaries. One coherent system.</p>
+  </div>
+}
+
 function ProjectDetail() {
   const { id } = useParams()
   const project = projects.find(p => p.id === id)
   if (!project) return <NotFound/>
   return <main className="page-wrap detail-page">
     <Link to="/work" className="back-link"><ArrowLeft size={15}/> All work</Link>
-    <div className="detail-head"><span className="eyebrow">{project.category} / {project.year}</span><h1>{project.title}</h1><p>{project.summary}</p></div>
+    <motion.div layoutId={`project-${project.id}`} className="detail-head"><span className="eyebrow">{project.category} / {project.year}</span><h1>{project.title}</h1><p>{project.summary}</p></motion.div>
     <div className="detail-rule"><span>PROJECT {project.number}</span><span>{project.stack.join(' / ')}</span></div>
+    <ExplodedView project={project}/>
     <section className="detail-content"><div className="detail-label">OVERVIEW</div><div><p className="detail-lede">{project.detail}</p><h2>What the work involved</h2><ul className="detail-points">{project.points.map(point=><li key={point}>{point}</li>)}</ul>{project.note && <p className="detail-note">{project.note}</p>}{project.external && <a className="detail-external" href={project.external} target="_blank" rel="noreferrer">Explore the repository <ArrowUpRight size={16}/></a>}</div></section>
     <div className="next-project"><span className="eyebrow">KEEP EXPLORING</span>{projects[(projects.findIndex(p=>p.id===id)+1)%projects.length] && <Link to={projects[(projects.findIndex(p=>p.id===id)+1)%projects.length].href}>{projects[(projects.findIndex(p=>p.id===id)+1)%projects.length].title}<ArrowUpRight size={19}/></Link>}</div>
   </main>
