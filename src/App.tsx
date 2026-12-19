@@ -76,7 +76,6 @@ function FlowLine({ d, delay = 0, color = "var(--green)" }: { d: string; delay?:
 }
 
 function ProjectArtwork({ id }: { id: string }) {
-  const reduce = useReducedMotion()
   const label = id === "runtime-contracts" ? "Agent execution is checked by runtime contracts before an action is allowed or blocked." : id === "compas" ? "Curriculum documents are extracted into structured course and skill relationships, then used by an advisory interface." : id === "qmoe" ? "A hybrid mixture of experts routes an input through candidate expert pathways and combines their outputs." : "A message moves through publish, consume, acknowledgement, retry, and dead-letter handling.";
   return <svg className={`project-system-svg artwork-${id}`} viewBox="0 0 720 300" role="img" aria-label={label}>
     <defs><marker id={`arrow-${id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--green)"/></marker></defs>
