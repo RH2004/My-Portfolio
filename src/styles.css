@@ -374,3 +374,39 @@ button,a{-webkit-tap-highlight-color:transparent}
   .detail-meta span{overflow-wrap:anywhere}
   .mobile-nav{max-height:calc(100dvh - 62px);overflow-y:auto}
 }
+
+
+/* On phones, let the animated system diagrams breathe: keep the flow,
+   labels and motion, but remove the enclosing node boxes and panel edges. */
+@media(max-width:680px){
+  .project-visual{
+    background:transparent!important;
+    padding:8px 0!important;
+    overflow:visible;
+  }
+  .project-visual .project-system-svg{
+    overflow:visible;
+  }
+  .project-system-svg .diagram-node-box{
+    opacity:0!important;
+    stroke-opacity:0!important;
+    fill:transparent!important;
+  }
+  .project-system-svg .diagram-overline{
+    display:none;
+  }
+  .system-diagram{
+    border-bottom:0;
+  }
+  .system-diagram .project-system-svg{
+    padding:4px 0!important;
+  }
+}
+@media(max-width:380px){
+  .project-visual .project-system-svg{
+    max-height:160px;
+  }
+  .system-diagram .project-system-svg{
+    max-height:none;
+  }
+}
