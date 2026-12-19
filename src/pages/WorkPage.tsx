@@ -1,3 +1,4 @@
+import { Component, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { projects } from '../data'
@@ -14,7 +15,16 @@ function ProjectSketch({ index }: { index: number }) {
   </svg>
 }
 
-export default function WorkPage() {
+class WorkPageBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  render() {
+    if (this.state.failed) return <main className="page-wrap inner-page"><h1>Work is temporarily unavailable.</h1><p>The rest of the portfolio is still available.</p><Link to="/">Return home</Link></main>
+    return this.props.children
+  }
+}
+
+function WorkPageContent() {
   return <main className="page-wrap inner-page work-page">
     <header className="page-heading work-page-heading">
       <span className="eyebrow">SELECTED WORK / 2025—26</span>
@@ -36,4 +46,8 @@ export default function WorkPage() {
     </div>
     <p className="work-page-note">Some work is collaborative or private. Project pages distinguish public artefacts from high-level summaries.</p>
   </main>
+}
+
+export default function WorkPage() {
+  return <WorkPageBoundary><WorkPageContent/></WorkPageBoundary>
 }
