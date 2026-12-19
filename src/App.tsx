@@ -45,7 +45,11 @@ function FolioMark({ className = '' }: { className?: string }) {
       <motion.path d="M165 273 C203 292 224 322 226 362 C228 386 248 401 273 411 M263 180 C296 203 341 211 366 246 C385 273 379 308 410 328 M366 100 C407 120 435 145 445 181 C454 214 485 224 520 232 M84 181 C112 171 137 148 144 119 M222 69 C249 82 277 76 296 55 M351 14 C326 37 309 46 296 55 M584 59 C572 93 581 119 603 139" strokeWidth="1.2" initial={reduce?false:{pathLength:0}} animate={{pathLength:1}} transition={{duration:1.4,delay:.7,ease:'easeInOut'}}/>
       <path d="M44 376 C88 393 116 401 142 418 M445 181 C427 166 411 159 394 157 M410 328 C446 343 463 371 461 404 M520 232 C550 214 568 191 574 164" strokeWidth="1" opacity=".55"/>
     </g>
-    {[[44,376],[165,273],[263,180],[366,100],[500,36],[84,181],[222,69],[445,181],[410,328],[520,232],[273,411],[603,139]].map(([x,y],i)=><g key={i}><circle cx={x} cy={y} r={i<5?4:2.8} fill="#f2eee4" stroke={i%3===0?'#9a5d43':'#506b59'} strokeWidth="1.4"/>{i<5&&<circle cx={x} cy={y} r="9" fill="none" stroke="#506b59" strokeOpacity=".25"/></g>)}
+    <g fill="#f2eee4" stroke="#506b59" strokeWidth="1.4">
+      <circle cx="44" cy="376" r="4"/><circle cx="165" cy="273" r="4"/><circle cx="263" cy="180" r="4"/><circle cx="366" cy="100" r="4"/><circle cx="500" cy="36" r="4"/>
+      <circle cx="84" cy="181" r="2.8"/><circle cx="222" cy="69" r="2.8"/><circle cx="445" cy="181" r="2.8"/><circle cx="410" cy="328" r="2.8"/><circle cx="520" cy="232" r="2.8"/><circle cx="273" cy="411" r="2.8"/><circle cx="603" cy="139" r="2.8"/>
+    </g>
+    <g fill="none" stroke="#506b59" strokeOpacity=".25"><circle cx="44" cy="376" r="9"/><circle cx="165" cy="273" r="9"/><circle cx="263" cy="180" r="9"/><circle cx="366" cy="100" r="9"/><circle cx="500" cy="36" r="9"/></g>
     <g className="drawing-notes" fill="currentColor"><text x="35" y="408">01 / TRACE</text><text x="467" y="20">FIG. A</text><text x="498" y="270">OPEN ENDS</text></g>
   </svg>
 }
@@ -101,7 +105,7 @@ function WorkIndex() {
 }
 
 function SystemDiagram({ id }: { id: string }) {
-  return <motion.div layoutId={`project-art-${id}`} className={`system-diagram diagram-${id}`}><div className="diagram-heading"><span className="eyebrow">SYSTEM STUDY</span><span className="eyebrow">FIG. {projects.find(p=>p.id===id)?.number}</span></div><ProjectArtwork id={id}/><p>{id==='runtime-contracts'?'Agent action → runtime monitor → explicit enforcement.':id==='compas'?'Documents become structured relationships, then navigable academic guidance.':id==='qmoe'?'A research hypothesis about routing across hybrid expert pathways.':'Publish, consume, retry, acknowledge, and route failures deliberately.'}</p></div>
+  return <motion.div layoutId={`project-art-${id}`} className={`system-diagram diagram-${id}`}><div className="diagram-heading"><span className="eyebrow">SYSTEM STUDY</span><span className="eyebrow">FIG. {projects.find(p=>p.id===id)?.number}</span></div><ProjectArtwork id={id}/><p>{id==='runtime-contracts'?'Agent action → runtime monitor → explicit enforcement.':id==='compas'?'Documents become structured relationships, then navigable academic guidance.':id==='qmoe'?'A research hypothesis about routing across hybrid expert pathways.':'Publish, consume, retry, acknowledge, and route failures deliberately.'}</p></motion.div>
 }
 
 function ProjectDetail() {
