@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useId, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowLeft, ArrowUpRight, AtSign, Github, Linkedin, Menu, X } from 'lucide-react'
 import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom'
@@ -7,6 +7,7 @@ import { experience, projects, writing } from './data'
 const email = 'redaheddad2004@gmail.com'
 const github = 'https://github.com/RH2004'
 const linkedin = 'https://www.linkedin.com/in/reda-heddad-7bb686258/'
+const WorkPage = lazy(() => import('./pages/WorkPage'))
 
 function usePageTop() {
   const { pathname } = useLocation()
@@ -139,7 +140,7 @@ function Home() {
     <section className="hero page-wrap">
       <div className="hero-grid hero-grid-human">
         <div className="hero-copy"><h1>Curious about<br/>what makes<br/><em>systems hold.</em></h1><p className="hero-intro">I’m Reda. I build dependable software and study the behaviour of intelligent systems, moving between engineering practice, applied AI, and empirical research.</p><div className="hero-actions"><Link to="/work" className="button-link">Explore selected work <ArrowUpRight size={16}/></Link><a href={`mailto:${email}`} className="quiet-link">Start a conversation</a></div></div>
-        <figure className="hero-portrait"><picture><source type="image/webp" srcSet={`${import.meta.env.BASE_URL}images/reda-heddad.webp`}/><img src={`${import.meta.env.BASE_URL}images/reda-heddad.webp`} alt="Reda Heddad standing outdoors in front of a building" width="1024" height="1365" loading="eager" fetchPriority="high"/></picture></figure>
+        
       </div>
     </section>
 
@@ -150,14 +151,10 @@ function Home() {
       <div className="project-list">{projects.map((project,i)=><ProjectRow key={project.id} project={project} index={i}/>)}</div>
     </section>
 
-    <section className="research-band"><div className="page-wrap research-inner"><div><span className="eyebrow">02 / RESEARCH</span><span className="research-mark">R—01</span></div><div className="research-content"><h2>Claims are easy.<br/><em>Evidence takes work.</em></h2><p>My research asks how intelligent systems behave under constraints, and how we can test those behaviours without overstating what the results prove.</p><Link to="/research" className="light-link">Research notes <ArrowUpRight size={15}/></Link></div><div className="research-graphic"><img src={`${import.meta.env.BASE_URL}images/field-trace.svg`} alt="Original branching pen-plotter field trace" /></div></div></section>
+    <section className="research-band"><div className="page-wrap research-inner"><div><span className="eyebrow">02 / RESEARCH</span><span className="research-mark">R—01</span></div><div className="research-content"><h2>Claims are easy.<br/><em>Evidence takes work.</em></h2><p>My research asks how intelligent systems behave under constraints, and how we can test those behaviours without overstating what the results prove.</p><Link to="/research" className="light-link">Research notes <ArrowUpRight size={15}/></Link></div><div className="research-graphic"><ResearchNetwork compact/></div></div></section>
 
     <section className="writing-feature page-wrap"><div className="writing-side"><span className="eyebrow">03 / FIELD NOTES</span><span className="writing-volume">BEYOND THE ABSTRACTION<br/>VOL. 01 — DEC 2026</span></div><div className="writing-main"><span className="writing-kicker">{writing.publication} <i/> {writing.date}</span><a href={writing.href} target="_blank" rel="noreferrer" className="writing-title">{writing.title}<ArrowUpRight size={20}/></a><p>{writing.subtitle}</p><a href={writing.href} target="_blank" rel="noreferrer" className="text-link">Read the article <ArrowUpRight size={14}/></a></div></section>
   </main>
-}
-
-function WorkIndex() {
-  return <main className="page-wrap inner-page"><div className="page-heading"><span className="eyebrow">SELECTED WORK / 2025—26</span><h1>Build. Test.<br/><em>Understand.</em></h1><p>Four projects, different questions. Research, product engineering, and the details that make systems dependable.</p></div><div className="project-list full-list">{projects.map((p,i)=><ProjectRow key={p.id} project={p} index={i}/>)}</div><p className="scope-note">Some work is collaborative or private. Project pages distinguish public artefacts from high-level summaries.</p></main>
 }
 
 function SystemDiagram({ id }: { id: string }) {
@@ -179,9 +176,29 @@ function ProjectDetail() {
   </main>
 }
 
+function ResearchNetwork({ compact = false }: { compact?: boolean }) {
+  const reduce = useReducedMotion()
+  const gradientId = useId().replace(/:/g, '')
+  const paths = [
+    "M72 142C122 142 125 75 184 75S242 142 292 142",
+    "M72 142C122 142 125 209 184 209S242 142 292 142",
+    "M292 142C342 142 350 82 412 82",
+    "M292 142C342 142 350 202 412 202"
+  ]
+  return <svg className={compact ? "research-network research-network-compact" : "research-network"} viewBox="0 0 480 280" role="img" aria-label="Research process branching from a question into experiments, evidence, and limitations">
+    <defs><linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="0"><stop stopColor="var(--rust)"/><stop offset="1" stopColor="var(--green)"/></linearGradient></defs>
+    <g fill="none" stroke="var(--line)" strokeWidth="1"><path d="M28 142H452" strokeDasharray="2 8"/><path d="M184 34V246M292 34V246" strokeDasharray="2 8" opacity=".65"/></g>
+    {paths.map((d,i)=><motion.path key={d} d={d} fill="none" stroke={`url(#${gradientId})`} strokeWidth={i<2?2:1.5} strokeLinecap="round" initial={reduce?{pathLength:1,opacity:.8}:{pathLength:0,opacity:.25}} whileInView={{pathLength:1,opacity:1}} viewport={{once:true}} transition={{duration:1.25,delay:i*.16,ease:"easeInOut"}}/>)}
+    <g fill="var(--paper)" stroke="var(--green)" strokeWidth="2"><circle cx="72" cy="142" r="8"/><circle cx="184" cy="75" r="7"/><circle cx="184" cy="209" r="7"/><circle cx="292" cy="142" r="9"/><circle cx="412" cy="82" r="7"/><circle cx="412" cy="202" r="7"/></g>
+    <g fill="var(--muted)" fontFamily="var(--mono)" fontSize="9" letterSpacing="1.1"><text x="48" y="174">QUESTION</text><text x="157" y="52">TEST A</text><text x="157" y="237">TEST B</text><text x="267" y="119">EVIDENCE</text><text x="385" y="58">RESULT</text><text x="382" y="228">LIMITS</text></g>
+    {!reduce && <motion.circle r="4.5" fill="var(--rust)" initial={{cx:72,cy:142}} animate={{cx:[72,184,292,412],cy:[142,75,142,82]}} transition={{duration:5.5,repeat:Infinity,ease:"easeInOut",repeatDelay:.5}}/>}
+    {!compact && <g fill="var(--muted)" fontFamily="var(--mono)" fontSize="8"><text x="28" y="266">A QUESTION BECOMES A TESTABLE CLAIM</text><text x="345" y="266">FIG. 01</text></g>}
+  </svg>
+}
+
 function Research() {
   return <main className="page-wrap inner-page"><div className="page-heading"><span className="eyebrow">RESEARCH / QUESTIONS BEFORE CLAIMS</span><h1>Curiosity,<br/><em>with controls.</em></h1><p>Research is where an interesting intuition has to become a precise question, a testable method, and a result with honest boundaries.</p></div>
-    <article className="research-feature"><div className="research-feature-art"><FolioMark/></div><div className="research-feature-copy"><span className="eyebrow">2026 / AI SAFETY</span><h2>Beyond Prompts</h2><p className="research-lede">Runtime contracts for coding agents.</p><p>Can executable constraints improve agent reliability beyond prompt-level instructions? This work tests runtime enforcement as an engineering control through a reproducible protocol, paired runs, and explicit violation checks.</p><div className="finding-line"><div><strong>104</strong><span>paired runs</span></div><div><strong>0</strong><span>oracle-detected violations in the enforced condition</span></div><div><strong>31 pp</strong><span>reduction in violating runs in the third study</span></div></div><p className="small-note">Bounded evidence from targeted tasks, a small fixture, and inexpensive models. Not a general safety guarantee.</p><div className="link-row"><a href="https://arxiv.org/abs/2611.19549" target="_blank" rel="noreferrer" className="text-link">Read the paper <ArrowUpRight size={14}/></a><a href="https://github.com/RH2004/Beyond-Prompts-Runtime-Contracts-for-Coding-Agents" target="_blank" rel="noreferrer" className="text-link">Repository <ArrowUpRight size={14}/></a></div></div></article>
+    <article className="research-feature"><div className="research-feature-art"><ResearchNetwork/></div><div className="research-feature-copy"><span className="eyebrow">2026 / AI SAFETY</span><h2>Beyond Prompts</h2><p className="research-lede">Runtime contracts for coding agents.</p><p>Can executable constraints improve agent reliability beyond prompt-level instructions? This work tests runtime enforcement as an engineering control through a reproducible protocol, paired runs, and explicit violation checks.</p><div className="finding-line"><div><strong>104</strong><span>paired runs</span></div><div><strong>0</strong><span>oracle-detected violations in the enforced condition</span></div><div><strong>31 pp</strong><span>reduction in violating runs in the third study</span></div></div><p className="small-note">Bounded evidence from targeted tasks, a small fixture, and inexpensive models. Not a general safety guarantee.</p><div className="link-row"><a href="https://arxiv.org/abs/2611.19549" target="_blank" rel="noreferrer" className="text-link">Read the paper <ArrowUpRight size={14}/></a><a href="https://github.com/RH2004/Beyond-Prompts-Runtime-Contracts-for-Coding-Agents" target="_blank" rel="noreferrer" className="text-link">Repository <ArrowUpRight size={14}/></a></div></div></article>
     <article className="research-secondary"><span className="eyebrow">2025—26 / QUANTUM MACHINE LEARNING</span><div><h2>Quantum-Enhanced Mixture of Experts</h2><p>Collaborative exploration of interference-based routing in hybrid quantum-classical mixture-of-experts systems. The work investigates behaviour through experiments rather than assuming a quantum advantage.</p><a href="https://github.com/RH2004/QMoE" target="_blank" rel="noreferrer" className="text-link">Explore the research <ArrowUpRight size={14}/></a></div><ProjectArtwork id="qmoe"/></article>
     <div className="research-principle"><span className="eyebrow">A WORKING PRINCIPLE</span><p>An interesting result is only as useful as the boundaries around it.</p></div>
   </main>
@@ -206,7 +223,7 @@ function NotFound() { return <main className="page-wrap not-found"><span classNa
 function App() {
   usePageTop()
   const location=useLocation()
-  return <><Header/><AnimatePresence mode="wait"><motion.div key={location.pathname} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-5}} transition={{duration:.24}}><Routes><Route path="/" element={<Home/>}/><Route path="/work" element={<WorkIndex/>}/><Route path="/work/:id" element={<ProjectDetail/>}/><Route path="/research" element={<Research/>}/><Route path="/writing" element={<Writing/>}/><Route path="/about" element={<About/>}/><Route path="*" element={<NotFound/>}/></Routes></motion.div></AnimatePresence><Footer/></>
+  return <><Header/><AnimatePresence mode="wait"><motion.div key={location.pathname} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-5}} transition={{duration:.24}}><Routes><Route path="/" element={<Home/>}/><Route path="/work" element={<Suspense fallback={<main className="page-wrap inner-page"><p>Loading selected work…</p></main>}><WorkPage/></Suspense>}/><Route path="/work/:id" element={<ProjectDetail/>}/><Route path="/research" element={<Research/>}/><Route path="/writing" element={<Writing/>}/><Route path="/about" element={<About/>}/><Route path="*" element={<NotFound/>}/></Routes></motion.div></AnimatePresence><Footer/></>
 }
 
 export default App
