@@ -88,7 +88,7 @@ function ProjectArtwork({ id }: { id: string }) {
       <FlowNode x={542} y={105} w={140} h={90} title="Decision" detail="allow / block"/>
       <motion.path d="M360 218V250H112V198" fill="none" stroke="var(--rust)" strokeDasharray="5 5" strokeWidth="1.5" initial={{pathLength:0}} whileInView={{pathLength:1}} viewport={{once:true}} transition={{duration:1,delay:.8}}/>
       <text x="235" y="270" className="diagram-detail">VIOLATION → ENFORCEMENT / RECOVERY</text>
-      <motion.circle r="4" fill="var(--rust)" animate={{cx:[178,270,450,542],cy:[150,150,150,150]}} transition={{duration:3.8,repeat:Infinity,ease:"linear"}}/>
+      <motion.circle r="4" fill="var(--rust)" animate={reduce?{opacity:.8}:{cx:[178,270,450,542],cy:[150,150,150,150]}} transition={{duration:3.8,repeat:Infinity,ease:"linear"}}/>
     </>}
     {id === "compas" && <>
       <text x="40" y="45" className="diagram-overline">DOCUMENT-TO-ADVISORY PIPELINE</text>
@@ -99,7 +99,7 @@ function ProjectArtwork({ id }: { id: string }) {
       <FlowNode x={610} y={108} w={82} h={84} title="Advice" detail="pathways"/>
       <g fill="none" stroke="var(--rust)" strokeWidth="1.4"><path d="M480 192V230H290V192" strokeDasharray="4 5"/></g>
       <text x="385" y="251" textAnchor="middle" className="diagram-detail">PREREQUISITES · SKILL RELATIONSHIPS · VALIDATION</text>
-      <motion.circle r="4" fill="var(--rust)" animate={{cx:[170,220,365,415,560,610],cy:[150,150,150,150,150,150]}} transition={{duration:5,repeat:Infinity,ease:"linear"}}/>
+      <motion.circle r="4" fill="var(--rust)" animate={reduce?{opacity:.8}:{cx:[170,220,365,415,560,610],cy:[150,150,150,150,150,150]}} transition={{duration:5,repeat:Infinity,ease:"linear"}}/>
     </>}
     {id === "qmoe" && <>
       <text x="40" y="45" className="diagram-overline">HYBRID EXPERT ROUTING · RESEARCH CONCEPT</text>
@@ -111,7 +111,7 @@ function ProjectArtwork({ id }: { id: string }) {
       <FlowLine d="M150 151C190 151 205 100 250 100" delay={.1}/><FlowLine d="M150 151C190 151 205 209 250 209" delay={.25}/>
       <FlowLine d="M388 100H500" delay={.4}/><FlowLine d="M388 209H500" delay={.55}/>
       <FlowLine d="M638 100C675 100 675 151 686 151" delay={.7}/><FlowLine d="M638 209C675 209 675 151 686 151" delay={.85}/>
-      <motion.circle r="4" fill="var(--rust)" animate={{cx:[150,250,388,500,638,686],cy:[151,100,100,100,100,151]}} transition={{duration:4.8,repeat:Infinity,ease:"linear"}}/>
+      <motion.circle r="4" fill="var(--rust)" animate={reduce?{opacity:.8}:{cx:[150,250,388,500,638,686],cy:[151,100,100,100,100,151]}} transition={{duration:4.8,repeat:Infinity,ease:"linear"}}/>
       <text x="360" y="282" textAnchor="middle" className="diagram-detail">ROUTING / EXPERT OUTPUTS / MIXTURE</text>
     </>}
     {id === "reliable-processing" && <>
@@ -123,7 +123,7 @@ function ProjectArtwork({ id }: { id: string }) {
       <FlowNode x={606} y={103} w={92} h={84} title="DLQ" detail="inspect"/>
       <motion.path d="M480 187V238H284V187" fill="none" stroke="var(--rust)" strokeWidth="1.5" strokeDasharray="5 5" initial={{pathLength:0}} whileInView={{pathLength:1}} viewport={{once:true}} transition={{duration:1,delay:.7}}/>
       <text x="380" y="262" textAnchor="middle" className="diagram-detail">FAILURE → RETRY → EXHAUSTED → DEAD LETTER</text>
-      <motion.circle r="4" fill="var(--rust)" animate={{cx:[158,214,354,410,550,606],cy:[145,145,145,145,145,145]}} transition={{duration:5,repeat:Infinity,ease:"linear"}}/>
+      <motion.circle r="4" fill="var(--rust)" animate={reduce?{opacity:.8}:{cx:[158,214,354,410,550,606],cy:[145,145,145,145,145,145]}} transition={{duration:5,repeat:Infinity,ease:"linear"}}/>
     </>}
   </svg>
 }
