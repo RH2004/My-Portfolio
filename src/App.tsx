@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useId, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowLeft, ArrowUpRight, AtSign, Github, Linkedin, Menu, X } from 'lucide-react'
 import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom'
-import { experience, projects, writing } from './data'
+import { experience, projects, writings } from './data'
 
 const email = 'redaheddad2004@gmail.com'
 const github = 'https://github.com/RH2004'
