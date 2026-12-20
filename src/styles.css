@@ -437,3 +437,6 @@ button,a{-webkit-tap-highlight-color:transparent}
     margin:0 auto;
   }
 }
+
+/* Keep the writing archive visually paced as a sequence of field notes. */
+.writing-archive .article-feature + .article-feature{margin-top:0;border-top:0;}
