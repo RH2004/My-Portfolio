@@ -55,7 +55,7 @@ function FlowLine({ d, delay = 0, color = "var(--green)" }: { d: string; delay?:
 }
 
 function ProjectArtwork({ id }: { id: string }) {
-  const label = id === "runtime-contracts" ? "Agent execution is checked by runtime contracts before an action is allowed or blocked." : id === "compas" ? "Curriculum documents are extracted into structured course and skill relationships, then used by an advisory interface." : id === "qmoe" ? "A hybrid mixture of experts routes an input through candidate expert pathways and combines their outputs." : "A message moves through publish, consume, acknowledgement, retry, and dead-letter handling.";
+  const label = id === "runtime-contracts" ? "Agent execution is checked by runtime contracts before an action is allowed or blocked." : id === "compas" ? "Curriculum documents are extracted into structured course and skill relationships, then used by an advisory interface." : id === "qmoe" ? "A hybrid mixture of experts routes an input through candidate expert pathways and combines their outputs." : id === "database-migrations" ? "A database migration moves through an expand, backfill, verify, and contract sequence while application versions remain compatible." : "A message moves through publish, consume, acknowledgement, retry, and dead-letter handling.";
   return <svg className={`project-system-svg artwork-${id}`} viewBox="0 0 720 300" role="img" aria-label={label}>
     <defs><marker id={`arrow-${id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--green)"/></marker></defs>
     {id === "runtime-contracts" && <>
@@ -91,6 +91,18 @@ function ProjectArtwork({ id }: { id: string }) {
       <FlowLine d="M638 100C675 100 675 151 686 151" delay={.7}/><FlowLine d="M638 209C675 209 675 151 686 151" delay={.85}/>
       
       <text x="360" y="282" textAnchor="middle" className="diagram-detail">ROUTING / EXPERT OUTPUTS / MIXTURE</text>
+    </>}
+    {id === "database-migrations" && <>
+      <text x="40" y="45" className="diagram-overline">SAFE SCHEMA CHANGE · EXPAND / MIGRATE / CONTRACT</text>
+      <FlowLine d="M166 145H214" delay={.1}/>
+      <FlowLine d="M364 145H412" delay={.35}/>
+      <FlowLine d="M562 145H610" delay={.6}/>
+      <FlowNode x={16} y={103} w={150} h={84} title="Expand" detail="additive schema"/>
+      <FlowNode x={214} y={103} w={150} h={84} title="Backfill" detail="bounded batches" active/>
+      <FlowNode x={412} y={103} w={150} h={84} title="Verify" detail="data · constraints"/>
+      <FlowNode x={610} y={103} w={94} h={84} title="Contract" detail="remove old"/>
+      <motion.path d="M487 187V238H289V187" fill="none" stroke="var(--rust)" strokeWidth="1.5" strokeDasharray="5 5" initial={{pathLength:0}} whileInView={{pathLength:1}} viewport={{once:true}} transition={{duration:1,delay:.8}}/>
+      <text x="388" y="262" textAnchor="middle" className="diagram-detail">COMPATIBLE RELEASES · OBSERVE · ROLLBACK WINDOW</text>
     </>}
     {id === "reliable-processing" && <>
       <text x="40" y="45" className="diagram-overline">MESSAGE LIFECYCLE</text>
