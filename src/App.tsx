@@ -184,7 +184,13 @@ function Research() {
 
 function Writing() {
   return <main className="page-wrap inner-page"><div className="page-heading"><span className="eyebrow">WRITING / BEYOND THE ABSTRACTION</span><h1>Make the implicit<br/><em>explicit.</em></h1><p>Technical writing as a way to understand the decisions, trade-offs, and failure paths behind the software we rely on.</p></div>
-    <a className="article-feature" href={writing.href} target="_blank" rel="noreferrer"><div className="article-index"><span className="eyebrow">FIELD NOTE 001</span><span>DECEMBER 2026</span></div><div><span className="article-publication">{writing.publication}</span><h2>{writing.title}</h2><p>{writing.subtitle}</p><span className="text-link">Read on Substack <ArrowUpRight size={14}/></span></div><ProjectArtwork id="reliable-processing"/></a>
+    <section className="writing-archive" aria-label="Articles">
+      {writings.map(article=><a className="article-feature" href={article.href} target="_blank" rel="noreferrer" key={article.number}>
+        <div className="article-index"><span className="eyebrow">FIELD NOTE {article.number}</span><span>{article.date}</span></div>
+        <div><span className="article-publication">{article.publication}</span><h2>{article.title}</h2><p>{article.subtitle}</p><span className="text-link">Read on Substack <ArrowUpRight size={14}/></span></div>
+        {article.visual && <ProjectArtwork id={article.visual}/>}
+      </a>)}
+    </section>
   </main>
 }
 
