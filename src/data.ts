@@ -155,6 +155,7 @@ export const writings = [
     subtitle: 'Why schema changes deserve the same deployment discipline as application code.',
     href: 'https://beyondtheabstraction.substack.com/p/database-migrations-are-production',
     publication: 'Beyond the Abstraction',
-    date: 'December 2026'
+    date: 'December 2026',
+    visual: 'database-migrations'
   }
 ]
