@@ -139,10 +139,22 @@ export const experience = [
   }
 ]
 
-export const writing = {
-  title: 'Why Your Background Jobs Need More Than a Message Queue',
-  subtitle: 'Building Reliable Asynchronous Processing with RabbitMQ, Retries, Idempotency, and Dead-Letter Queues',
-  href: 'https://beyondtheabstraction.substack.com/p/why-your-background-jobs-need-more',
-  publication: 'Beyond the Abstraction',
-  date: 'December 2026'
-}
+export const writings = [
+  {
+    number: '001',
+    title: 'Why Your Background Jobs Need More Than a Message Queue',
+    subtitle: 'Building Reliable Asynchronous Processing with RabbitMQ, Retries, Idempotency, and Dead-Letter Queues',
+    href: 'https://beyondtheabstraction.substack.com/p/why-your-background-jobs-need-more',
+    publication: 'Beyond the Abstraction',
+    date: 'December 2026',
+    visual: 'reliable-processing'
+  },
+  {
+    number: '002',
+    title: 'Database Migrations Are Production',
+    subtitle: 'Why schema changes deserve the same deployment discipline as application code.',
+    href: 'https://beyondtheabstraction.substack.com/p/database-migrations-are-production',
+    publication: 'Beyond the Abstraction',
+    date: 'December 2026'
+  }
+]
